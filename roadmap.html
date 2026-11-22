@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>VonCMS Roadmap | v1.28 Publishing CMS Development</title>
-<meta name="description" content="Track the VonCMS v1.28 roadmap: released editorial tools, Lean Public Settings and personal AI keys, plus planned staff activity and interface languages.">
+<meta name="description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
 <link rel="canonical" href="https://getvoncms.com/roadmap.html">
 <link rel="alternate" hreflang="en" href="https://getvoncms.com/roadmap.html">
 <link rel="alternate" hreflang="x-default" href="https://getvoncms.com/roadmap.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getvoncms.com/roadmap.html">
 <meta property="og:title" content="VonCMS Roadmap | v1.28 Publishing CMS Development">
-<meta property="og:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, Lean Public Settings and personal AI keys, plus planned staff activity and interface languages.">
+<meta property="og:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
 <meta property="og:site_name" content="VonCMS">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://getvoncms.com/roadmap.html">
 <meta name="twitter:title" content="VonCMS Roadmap | v1.28 Publishing CMS Development">
-<meta name="twitter:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, Lean Public Settings and personal AI keys, plus planned staff activity and interface languages.">
+<meta name="twitter:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
 <meta name="twitter:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg">
 <meta name="twitter:image:alt" content="Vorro, the VonCMS owl mascot, writing a news story at a laptop">
 <script type="application/ld+json">
@@ -34,9 +34,9 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "VonCMS Roadmap | v1.28 Publishing CMS Development",
-  "description": "Track the VonCMS v1.28 roadmap: released editorial tools, Lean Public Settings and personal AI keys, plus planned staff activity and interface languages.",
+  "description": "Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.",
   "url": "https://getvoncms.com/roadmap.html",
-  "dateModified": "2026-11-14",
+  "dateModified": "2026-11-22",
   "about": { "@type": "SoftwareApplication", "name": "VonCMS", "applicationCategory": "BusinessApplication" },
   "isPartOf": { "@type": "WebSite", "name": "VonCMS", "url": "https://getvoncms.com/" }
 }
@@ -80,8 +80,8 @@
     <p class="page-trail"><a href="index.html">Home</a><span>/</span>Roadmap</p>
     <div class="hero-badge">The BluePrint / v1.28.x</div>
     <h1>VonCMS Roadmap</h1>
-    <p class="lead">The BluePrint brings editorial planning, leaner public settings, and personal Gemini keys for eligible staff. Follow the released updates and the plans for your publishing workspace.</p>
-    <p class="page-note">Status checked: <time datetime="2026-11-14">14 November 2026</time>. This page covers the v1.28.x series only.</p>
+    <p class="lead">The BluePrint brings editorial planning, leaner public settings, personal Gemini keys for eligible staff, and a Staff Activity Log for the site owner. Follow the released updates and the plans for your publishing workspace.</p>
+    <p class="page-note">Status checked: <time datetime="2026-11-22">22 November 2026</time>. This page covers the v1.28.x series only.</p>
   </div>
 </header>
 <div class="layout shell">
@@ -96,12 +96,12 @@
           <li><a href="#v1-28-1">1.28.1 / Publishing tools</a></li>
           <li><a href="#v1-28-2">1.28.2 / Leaner public settings</a></li>
           <li><a href="#v1-28-3">1.28.3 / Personal AI keys</a></li>
+          <li><a href="#v1-28-4">1.28.4 / Staff activity log</a></li>
         </ul>
       </div>
       <div class="sidebar-group">
         <div class="sidebar-label">Planned next</div>
         <ul class="sidebar-links">
-          <li><a href="#v1-28-4">1.28.4 / Staff activity</a></li>
           <li><a href="#v1-28-5">1.28.5 / Interface languages</a></li>
           <li><a href="#delivery">How releases move forward</a></li>
         </ul>
@@ -150,10 +150,17 @@
       </ul>
       <p>Existing sites must run Primary Admin Database Repair for credential storage and System Tools &gt; Repair .htaccess after updating. <a href="docs.html#personal-ai">Read the personal-key guide</a> and <a href="docs.html#upgrade">upgrade instructions</a>. Future providers, image generation, and AI access for ordinary members are not included.</p>
     </section>
-    <section id="v1-28-4" data-roadmap-version="1.28.4" data-roadmap-status="planned">
+    <section id="v1-28-4" data-roadmap-version="1.28.4" data-roadmap-status="released">
       <h2>v1.28.4: Staff activity log</h2>
-      <p><strong>Planned.</strong> Help the site owner review important staff actions, with the actor, target, time, and recorded outcome.</p>
-      <p>Build on existing event records with scoped access, filters, and bounded history. The log is for supported staff operations, not every click or keystroke, and it is not a restorable article revision.</p>
+      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.4">published v1.28.4 update</a> adds a Staff Activity Log for the Primary Admin, with focused improvements across publishing, media privacy, routing, and database recovery.</p>
+      <ul>
+        <li><strong>Staff Activity Log.</strong> Primary Admin can open Monitoring &gt; Activity Log and filter by staff member, recorded role, action, record type, and date. It reads existing Post/Page, Settings, and Calendar history without duplicating records, and adds Media deletion events. New Activity records are kept for 90 days.</li>
+        <li><strong>Cleaner publishing metadata.</strong> Duplicate categories that differ only by casing are caught, repeated keywords are removed on save, and Primary Admin can set the meta-description limit (default 160 characters).</li>
+        <li><strong>Media privacy.</strong> New JPEG, PNG, and WebP uploads have EXIF and XMP metadata, including location data, removed while keeping orientation. Existing uploads are not rewritten.</li>
+        <li><strong>Static SVG site logos.</strong> Admins can upload a static SVG logo up to 1 MB. Uploaded vectors are rebuilt with an allowlisted profile that excludes scripts, animation, and external references.</li>
+        <li><strong>Routing, themes, and recovery.</strong> Aligned permalink handling across links, sitemaps, and feeds; clearer loading and empty states in all six bundled themes; a read-only Contact Submissions view; and safer database backup and Settings rollback.</li>
+      </ul>
+      <p>The log covers supported staff operations, not every click, and it is not a restorable article revision. Activity cleanup does not delete content. After updating, run Primary Admin Database Repair, confirm Activity Log storage, and make a fresh database backup. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
     </section>
     <section id="v1-28-5" data-roadmap-version="1.28.5" data-roadmap-status="planned">
       <h2>v1.28.5: Interface languages</h2>
