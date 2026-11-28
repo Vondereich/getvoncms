@@ -102,7 +102,7 @@
       A practical guide to running a self-hosted publishing CMS for your news website or blog. Start with the Deploy ZIP; use the source repository when you need a custom build.
     </p>
     <div class="guide-links"><a class="btn-primary" href="#install">Install a site</a><a class="btn-secondary" href="#workflow">Manage publishing</a><a class="btn-secondary" href="#source">Develop from source</a></div>
-    <p class="page-note">Updated for VonCMS v1.28.4 The BluePrint. See the <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.4">published release notes</a> for package-specific changes.</p>
+    <p class="page-note">Updated for VonCMS v1.28.5 The BluePrint. See the <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.5">published release notes</a> for package-specific changes.</p>
   </div>
 </header>
 
@@ -252,6 +252,7 @@ publish or import content</code></pre>
       <p>A Writer drafts a council meeting report, adds photos, and submits it for review. An authorized reviewer checks the copy and image captions. If the story needs more reporting, the reviewer returns it to Draft so the Writer can revise and submit it again.</p>
       <p>When the story is ready, the reviewer saves any editorial changes, then publishes it or schedules it for later. Check the public article's byline, category, images, and links after publication.</p>
       <p>Submitted posts are read-only for Writers until withdrawn to Draft. Reviewers must save body edits before choosing Return, Schedule, or Publish; a status change does not silently save unsaved edits. The original Writer remains the author.</p>
+      <p>Post and Page editors reject stale saves, including changes made within the same second. Autosave preserves newer typing, and article view counts do not create edit conflicts. If an editor reports a stale revision, preserve your unsaved work before reloading the current content.</p>
       <p class="small-note">Review applies to posts. Pages use their existing workflow. On a phone or tablet, use Write for content, Publish for metadata and status, and the bottom actions to save.</p>
       <figure class="doc-figure"><img class="lightbox-trigger" src="upload/reviewtab.png" alt="VonCMS Article Manager with its staff Review tab and article status columns" width="1920" height="960" loading="lazy" decoding="async"><figcaption>The Article Manager includes a Review tab alongside your other publishing states.</figcaption></figure>
       <p class="small-note">The Post/Page editor's AI Assistant starts collapsed. Open or fold it with its heading control without losing your prompt or pending result. Staff AI writing requires a configured provider; the separate local AI Summary extension does not need an external API key.</p>
@@ -317,7 +318,7 @@ publish or import content</code></pre>
 
     <section id="media">
       <h2>Media and WordPress Import</h2>
-      <p>Use Gallery for featured images and reusable article media. The media tools support WebP processing, responsive variants, thumbnail regeneration, and syncing files placed in the uploads directory through your hosting tools.</p>
+      <p>Use Gallery for featured images and reusable article media. The media tools support optional WebP processing, responsive variants, and syncing files placed in the uploads directory through your hosting tools.</p>
       <ol>
         <li>For a WordPress migration, export your content as WordPress XML and test the import on a staging installation.</li>
         <li>Check supported excerpts, tags, SEO descriptions, internal links, and redirects. Password-protected items become Drafts with a warning, not public articles.</li>
@@ -326,8 +327,8 @@ publish or import content</code></pre>
       </ol>
       <p><strong>Image privacy:</strong> new JPEG, PNG, and WebP uploads have EXIF and XMP metadata removed, including camera and location details, while orientation and image quality are kept. This also applies when optimization is off. Existing uploads are not rewritten, so replace older sensitive photos yourself.</p>
       <p><strong>SVG site logos:</strong> Admins can upload a static SVG logo up to 1 MB in <strong>General Settings &gt; Site Logo</strong>. Export a plain SVG without scripts, animation, embedded images, or external resources; unsupported content is rejected. SVG is only accepted for the site logo, not for the favicon, social images, or Gallery uploads.</p>
-      <p class="small-note">Back up files before using orphan-media cleanup or other destructive tools. Image conversion and available controls depend on settings and permissions.</p>
-      <p><a class="text-link" href="https://github.com/Vondereich/VonCMS/blob/main/docs/FEATURES.md">Media and import capabilities</a></p>
+      <p class="small-note">Back up files before cleanup. Untracked-media cleanup previews files in uploads that are not registered in the Media Library; it does not target unused but registered media. Image conversion and available controls depend on settings and permissions.</p>
+      <p><a class="text-link" href="https://github.com/Vondereich/VonCMS/blob/v.1.28.5/docs/FEATURES.md">Released media and import capabilities</a></p>
     </section>
 
     <section id="seo">
@@ -444,6 +445,7 @@ publish or import content</code></pre>
     <section id="upgrade">
       <h2>Upgrade Path</h2>
       <p>Back up the database and site files before every upgrade. Use the Deploy ZIP for a normal production replacement, and preserve site-owned files and directories during the process.</p>
+      <p><strong>Upgrading to v1.28.5:</strong> apply the frontend and PHP files together, then reload open Post and Page editor tabs. An up-to-date v1.28.4 installation does not need a new Database Repair or schema migration. Integrations can follow the <a href="https://github.com/Vondereich/VonCMS/blob/v.1.28.5/docs/API.md#postpage-editor-revisions-v1285">editor revision contract</a>. Coming from an earlier release? Complete the applicable Repair steps below.</p>
       <p>v1.28.4 requires Primary Admin <strong>Database Repair</strong> on existing sites to create Staff Activity Log storage, its history indexes, and Settings actor snapshots. Repair also refreshes the Settings mirror without SMTP passwords and recovers eligible HTML-encoded category labels. Fresh installs create the required storage automatically.</p>
       <p>Coming from v1.28.2 or earlier? The v1.28.3 requirements still apply: Database Repair creates personal AI key storage, and <strong>System Tools &gt; Repair .htaccess</strong> refreshes managed routing rules once.</p>
       <p>For supported installs, the dashboard updater is under <strong>Settings &gt; System</strong>. For manual replacement, follow the matching package's guide and keep the live <code>von_config.php</code>, uploads, backups, and host-managed routing rules. Do not replace the working configuration with a sample.</p>
@@ -452,8 +454,8 @@ publish or import content</code></pre>
         <li>Back up the database, configuration, and uploads. If using encrypted Gemini credentials, back up <code>data/credential_master.key.php</code> separately from SQL, including after encryption-key rotation.</li>
         <li>For the first transition from an older updater, follow the release's OTA staging-shield guidance or use a controlled manual Deploy replacement. Nginx-only/OpenLiteSpeed hosts need equivalent server rules.</li>
         <li>Replace the release-managed application files with the new Deploy ZIP.</li>
-        <li>Sign in as Primary Admin and run <strong>Database &gt; Schema Repair</strong>. Review its warnings, then confirm Activity Log storage and Settings actor snapshots are ready. Earlier personal-key, News publication, Calendar, and Balanced/Hybrid storage prerequisites still apply.</li>
-        <li>Run <strong>System Tools &gt; Repair .htaccess</strong> once to refresh managed routing rules while preserving hosting directives outside the VonCMS block.</li>
+        <li>If earlier release requirements have not been applied, sign in as Primary Admin and run <strong>Database &gt; Schema Repair</strong>. Review its warnings, then confirm Activity Log storage and Settings actor snapshots are ready. Earlier personal-key, News publication, Calendar, and Balanced/Hybrid storage prerequisites still apply; v1.28.5 adds no new schema requirement.</li>
+        <li>If the v1.28.3 routing update has not been applied, run <strong>System Tools &gt; Repair .htaccess</strong> once to refresh managed routing rules while preserving hosting directives outside the VonCMS block.</li>
         <li>Check the homepage, one post, one page, Dashboard, Calendar, Activity Log, and a saved draft. If using personal keys or News Sitemap, verify their storage status and feed after repair. On staging, confirm saved customization returns when switching themes back.</li>
         <li>Generate a fresh database backup and verify it restores in isolation. If you use a CDN, keep it bypassing admin, API, and authentication routes and requests with session cookies.</li>
         <li>Follow the focused <a href="https://github.com/Vondereich/VonCMS/blob/main/docs/UPGRADE.md" rel="noopener noreferrer">Upgrade guide</a> for version-specific notes.</li>
@@ -461,7 +463,8 @@ publish or import content</code></pre>
       <p class="small-note">Before rolling back to v1.28.0, save Strict or Balanced in VonAnalytics first. Older code does not understand a saved Hybrid setting and will stop visitor analytics rather than silently change collection policy.</p>
       <p class="small-note">A files-only rollback to code without personal-key support ignores saved personal keys and may resume shared paid-key access. Review that access first, and keep the matching SQL data and private encryption-key backup together. Do not delete key files as a routine upgrade step.</p>
       <p class="small-note">The existing guest settings cache can show the previous response for up to 60 seconds after a files-only upgrade. A successful Settings save invalidates that cache.</p>
-      <p><a class="text-link" href="https://github.com/Vondereich/VonCMS/blob/v.1.28.4/docs/UPGRADE.md">v1.28.4 upgrade and recovery instructions</a></p>
+      <p class="small-note">In v1.28.5, public HTML and authentication status use <code>private, no-store</code>. Eligible anonymous public JSON and discovery responses can retain their 60-second cache. Do not override private responses with a blanket CDN cache rule. <strong>Integrity Check</strong> checks managed routing rules and the Uploads Shield, not every core file.</p>
+      <p><a class="text-link" href="https://github.com/Vondereich/VonCMS/blob/v.1.28.5/docs/UPGRADE.md">v1.28.5 upgrade and recovery instructions</a></p>
     </section>
 
     <section id="database">

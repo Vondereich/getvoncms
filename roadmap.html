@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>VonCMS Roadmap | v1.28 Publishing CMS Development</title>
-<meta name="description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
+<meta name="description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.">
 <link rel="canonical" href="https://getvoncms.com/roadmap.html">
 <link rel="alternate" hreflang="en" href="https://getvoncms.com/roadmap.html">
 <link rel="alternate" hreflang="x-default" href="https://getvoncms.com/roadmap.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getvoncms.com/roadmap.html">
 <meta property="og:title" content="VonCMS Roadmap | v1.28 Publishing CMS Development">
-<meta property="og:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
+<meta property="og:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.">
 <meta property="og:site_name" content="VonCMS">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://getvoncms.com/roadmap.html">
 <meta name="twitter:title" content="VonCMS Roadmap | v1.28 Publishing CMS Development">
-<meta name="twitter:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.">
+<meta name="twitter:description" content="Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.">
 <meta name="twitter:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg">
 <meta name="twitter:image:alt" content="Vorro, the VonCMS owl mascot, writing a news story at a laptop">
 <script type="application/ld+json">
@@ -34,9 +34,9 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "VonCMS Roadmap | v1.28 Publishing CMS Development",
-  "description": "Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, and the Staff Activity Log, plus planned interface languages and Malay support.",
+  "description": "Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.",
   "url": "https://getvoncms.com/roadmap.html",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-11-29",
   "about": { "@type": "SoftwareApplication", "name": "VonCMS", "applicationCategory": "BusinessApplication" },
   "isPartOf": { "@type": "WebSite", "name": "VonCMS", "url": "https://getvoncms.com/" }
 }
@@ -81,7 +81,7 @@
     <div class="hero-badge">The BluePrint / v1.28.x</div>
     <h1>VonCMS Roadmap</h1>
     <p class="lead">The BluePrint brings editorial planning, leaner public settings, personal Gemini keys for eligible staff, and a Staff Activity Log for the site owner. Follow the released updates and the plans for your publishing workspace.</p>
-    <p class="page-note">Status checked: <time datetime="2026-11-22">22 November 2026</time>. This page covers the v1.28.x series only.</p>
+    <p class="page-note">Status checked: <time datetime="2026-11-29">29 November 2026</time>. This page covers the v1.28.x series only.</p>
   </div>
 </header>
 <div class="layout shell">
@@ -97,12 +97,13 @@
           <li><a href="#v1-28-2">1.28.2 / Leaner public settings</a></li>
           <li><a href="#v1-28-3">1.28.3 / Personal AI keys</a></li>
           <li><a href="#v1-28-4">1.28.4 / Staff activity log</a></li>
+          <li><a href="#v1-28-5">1.28.5 / Reliability and maintenance</a></li>
         </ul>
       </div>
       <div class="sidebar-group">
-        <div class="sidebar-label">Planned next</div>
+        <div class="sidebar-label">Later work</div>
         <ul class="sidebar-links">
-          <li><a href="#v1-28-5">1.28.5 / Interface languages</a></li>
+          <li><a href="#interface-languages">Interface languages / On hold</a></li>
           <li><a href="#delivery">How releases move forward</a></li>
         </ul>
       </div>
@@ -162,10 +163,20 @@
       </ul>
       <p>The log covers supported staff operations, not every click, and it is not a restorable article revision. Activity cleanup does not delete content. After updating, run Primary Admin Database Repair, confirm Activity Log storage, and make a fresh database backup. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
     </section>
-    <section id="v1-28-5" data-roadmap-version="1.28.5" data-roadmap-status="planned">
-      <h2>v1.28.5: Interface languages</h2>
-      <p><strong>Planned.</strong> Introduce interface translation gradually, with English as the source language and Malay as the first complete language pack.</p>
-      <p>Establish missing-text fallbacks and right-to-left layout foundations before wider language coverage. Translating the interface does not automatically translate articles or create multilingual URLs.</p>
+    <section id="v1-28-5" data-roadmap-version="1.28.5" data-roadmap-status="released">
+      <h2>v1.28.5: Reliability and maintenance</h2>
+      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.5">published v1.28.5 update</a> focuses on reliable editing, consistent public navigation, and clearer setup feedback. It does not include interface translation.</p>
+      <ul>
+        <li><strong>Editor saves.</strong> Post and Page editors reject stale edits even when two saves happen in the same second. Autosave preserves newer typing, and view counts do not cause edit conflicts.</li>
+        <li><strong>Crawler measurement.</strong> Recognized crawlers are again excluded from native analytics. Strict, Balanced, consent settings, and historical records are unchanged.</li>
+        <li><strong>Public navigation and SEO.</strong> Home navigation works consistently across all six bundled themes. Date permalinks and Page breadcrumbs agree between direct loads and in-site navigation. New or edited ASCII Page slugs follow the same normalization as Posts; existing saved URLs are not rewritten.</li>
+        <li><strong>Setup and maintenance.</strong> Clearer owner-account validation and database errors, controlled discovery responses before installation, targeted theme-header and accessibility fixes, and dependency updates.</li>
+      </ul>
+      <p>Reload any open Post or Page editors after updating. An up-to-date v1.28.4 installation needs no new Database Repair or schema migration for this release. Earlier upgrade requirements still apply. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
+    </section>
+    <section id="interface-languages">
+      <h2>Interface languages: on hold</h2>
+      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in v1.28.5 and are not required for the remaining v1.28.x maintenance releases.</p>
     </section>
     <section id="delivery">
       <h2>One release at a time.</h2>
