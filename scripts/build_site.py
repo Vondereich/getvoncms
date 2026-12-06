@@ -13,8 +13,8 @@ import xml.etree.ElementTree as ET
 
 PAGES = ("index.html", "docs.html", "philosophy.html", "whats-new.html", "roadmap.html",
          "guides.html", "start-a-news-website.html", "wordpress-alternative-for-news.html", "newspack-alternative.html",
-         "enterprise-news-cms-alternative.html")
-ASSETS = ("CNAME", "robots.txt", "sitemap.xml", "css", "js", "upload")
+         "enterprise-news-cms-alternative.html", "privacy.html")
+ASSETS = ("CNAME", "404.html", "robots.txt", "sitemap.xml", "css", "js", "upload")
 CSS_URL = re.compile(r"url\(\s*(['\"])([^'\"]+)\1\s*\)", re.IGNORECASE)
 
 
@@ -120,17 +120,26 @@ def release_sitemap(source, release_html):
     if modified is None:
         return source
     tree = ET.fromstring(source)
+    release_found = False
+    changed = False
     for entry in tree.findall("{*}url"):
         location = entry.find("{*}loc")
         lastmod = entry.find("{*}lastmod")
-        if location is None or location.text != "https://getvoncms.com/whats-new.html" or lastmod is None:
+        if location is None or lastmod is None:
             continue
-        if modified <= date.fromisoformat(lastmod.text[:10]):
-            return source
-        lastmod.text = modified.isoformat()
-        ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
-        return ET.tostring(tree, encoding="unicode", xml_declaration=True) + "\n"
-    raise ValueError("Sitemap is missing the release page or its lastmod")
+        if location.text == "https://getvoncms.com/whats-new.html":
+            release_found = True
+        elif location.text != "https://getvoncms.com/":
+            continue
+        if modified > date.fromisoformat(lastmod.text[:10]):
+            lastmod.text = modified.isoformat()
+            changed = True
+    if not release_found:
+        raise ValueError("Sitemap is missing the release page or its lastmod")
+    if not changed:
+        return source
+    ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+    return ET.tostring(tree, encoding="unicode", xml_declaration=True) + "\n"
 
 
 def build(source, output):

@@ -94,6 +94,7 @@
 #themes, .why-points, .mobile-publishing, .install-guides a, .comparison-overview, .comparison-detail, .walkthrough-link { scroll-margin-top: calc(var(--nav-height) + 24px); }
 .comparison-overview { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
 .comparison-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-bottom: 24px; }
+.comparison-guide-links { margin-top: 0; margin-bottom: 24px; }
 .comparison-heading h3 { font-size: 23px; }
 .comparison-heading p { font-size: 14px; }
 .comparison-detail > summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding-block: 18px; border-block: 1px solid var(--line); cursor: pointer; list-style: none; font-size: 16px; font-weight: 650; }

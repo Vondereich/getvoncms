@@ -1,19 +1,51 @@
 """Regression checks for the static Pages builder; no third-party packages needed."""
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from build_site import ASSETS, PAGES, build, canonical_home_links, inline_stylesheets, release_sitemap
 
 
 class BuildSiteTests(unittest.TestCase):
-    def test_roadmap_is_in_public_manifest(self):
+    def test_roadmap_and_privacy_are_in_public_manifest(self):
         self.assertIn("roadmap.html", PAGES)
+        self.assertIn("privacy.html", PAGES)
         self.assertEqual(len(PAGES), len(set(PAGES)))
+
+    def test_error_page_is_noindex_and_uses_safe_recovery_links(self):
+        self.assertIn("404.html", ASSETS)
+        self.assertNotIn("404.html", PAGES)
+        source = Path(__file__).resolve().parent.parent
+
+        class ErrorPage(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.links = []
+                self.robots = ""
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag in ("a", "link") and attrs.get("href"):
+                    self.links.append(attrs["href"])
+                if tag == "meta" and attrs.get("name") == "robots":
+                    self.robots = attrs.get("content", "")
+
+        page = ErrorPage()
+        page.feed((source / "404.html").read_text(encoding="utf-8"))
+        self.assertIn("noindex", page.robots)
+        self.assertGreaterEqual(len(page.links), 3)
+        for href in page.links:
+            for base in ("file:///C:/preview/404.html", "https://getvoncms.com/missing/nested/page"):
+                with self.subTest(href=href, base=base):
+                    resolved = urlsplit(urljoin(base, href))
+                    self.assertEqual(resolved.scheme, "https")
+                    self.assertEqual(resolved.netloc, "getvoncms.com")
 
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
@@ -93,6 +125,20 @@ class BuildSiteTests(unittest.TestCase):
     def test_release_sitemap_preserves_existing_dates_without_metadata(self):
         sitemap = '<urlset><url><lastmod>2026-11-14</lastmod></url></urlset>'
         self.assertEqual(release_sitemap(sitemap, '<p>Checked-in release fallback</p>'), sitemap)
+
+    def test_release_sitemap_updates_home_and_release_but_not_other_pages(self):
+        sitemap = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                   '<url><loc>https://getvoncms.com/</loc><lastmod>2026-11-16</lastmod></url>'
+                   '<url><loc>https://getvoncms.com/whats-new.html</loc><lastmod>2026-11-14</lastmod></url>'
+                   '<url><loc>https://getvoncms.com/docs.html</loc><lastmod>2026-11-10</lastmod></url>'
+                   '</urlset>')
+        html = '<script type="application/ld+json">' + json.dumps({
+            "@type": "WebPage", "url": "https://getvoncms.com/whats-new.html",
+            "dateModified": "2026-11-29T10:00:00Z",
+        }) + '</script>'
+        updated = ET.fromstring(release_sitemap(sitemap, html)).findall("{*}url")
+        self.assertEqual([entry.find("{*}lastmod").text for entry in updated],
+                         ["2026-11-29", "2026-11-29", "2026-11-10"])
 
     def test_release_sitemap_rejects_invalid_date_or_missing_entry(self):
         for modified in ("2026-02-30", "2026-11-14"):
