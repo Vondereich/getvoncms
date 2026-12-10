@@ -198,6 +198,35 @@ class BuildSiteTests(unittest.TestCase):
 
 
 class ReleaseSyncTests(unittest.TestCase):
+    def test_sync_renders_bold_download_links_using_published_assets(self):
+        workspace = Path(__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "scripts").mkdir()
+            script = root / "scripts/sync-release-fallback.mjs"
+            shutil.copy2(workspace / "scripts/sync-release-fallback.mjs", script)
+            for name in ("index.html", "whats-new.html"):
+                shutil.copy2(workspace / name, root / name)
+            download = "https://github.com/Vondereich/VonCMS/releases/download/v.1.28.8/VonCMS_v1.28.8_Deploy.zip"
+            release = {
+                "tag_name": "v.1.28.8", "name": "VonCMS v1.28.8",
+                "html_url": "https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.8",
+                "published_at": "2026-12-10T09:21:57Z",
+                "body": "**[Deploy ZIP](" + download.replace("/v.1.28.8/", "/v1.28.8/") + ")**\n\n"
+                        "**[Unsafe](javascript:alert)**\n\n**<script>alert</script>**",
+                "assets": [{"name": "VonCMS_v1.28.8_Deploy.zip", "browser_download_url": download}],
+            }
+            loader = ('globalThis.fetch = async () => ({ok: true, json: async () => '
+                      + json.dumps([release]) + '}); await import(' + json.dumps(script.as_uri()) + ');')
+            synced = subprocess.run(["node", "--input-type=module", "-e", loader], capture_output=True, text=True, timeout=15)
+            self.assertEqual(synced.returncode, 0, synced.stderr)
+            self.assertIn("generated static release fallback for v1.28.8", synced.stdout)
+            page = (root / "whats-new.html").read_text(encoding="utf-8")
+            self.assertIn('<strong><a href="' + download + '" rel="noopener noreferrer">Deploy ZIP</a></strong>', page)
+            self.assertNotIn("/download/v1.28.8/", page)
+            self.assertNotIn('href="javascript:', page)
+            self.assertIn("<strong>&lt;script&gt;alert&lt;/script&gt;</strong>", page)
+
     def test_sync_uses_release_dates_and_keeps_fallback_on_fetch_failure(self):
         workspace = Path(__file__).resolve().parent.parent
         with tempfile.TemporaryDirectory() as directory:

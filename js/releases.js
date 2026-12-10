@@ -167,7 +167,7 @@
         parent.append(code);
       } else if (token.startsWith('**')) {
         const strong = document.createElement('strong');
-        strong.textContent = token.slice(2, -2);
+        appendInlineMarkdown(strong, token.slice(2, -2));
         parent.append(strong);
       } else if (token.startsWith('![')) {
         const alt = match[2] || 'VonCMS release screenshot';
@@ -424,11 +424,20 @@
     setText('[data-release-name]', releaseName);
     if (summary) setText('[data-release-summary]', summary);
     setHref('[data-release-page]', latest.html_url);
-    updateDownloads(latest);
     updateRecentReleases(stableReleases);
 
     const body = document.querySelector('[data-release-body]');
     renderMarkdown(latest.body, body);
+    updateDownloads(latest);
+    // Use published asset URLs when a release note spells its download tag differently.
+    const assets = Array.isArray(latest.assets) ? latest.assets : [];
+    body?.querySelectorAll('a[href]').forEach(link => {
+      const url = new URL(link.href);
+      if (!url.pathname.startsWith('/Vondereich/VonCMS/releases/download/')) return;
+      const asset = assets.find(item => item.name === url.pathname.split('/').pop());
+      const destination = toSafeUrl(asset?.browser_download_url);
+      if (destination) link.href = destination;
+    });
     if (summary && body?.firstElementChild?.tagName === 'P' && body.firstElementChild.textContent === summary) {
       body.firstElementChild.remove();
     }

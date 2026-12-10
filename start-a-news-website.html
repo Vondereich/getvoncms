@@ -39,7 +39,7 @@
   "mainEntityOfPage": "https://getvoncms.com/start-a-news-website.html",
   "image": "https://getvoncms.com/upload/og-voncms-1200x630.jpg",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-20",
+  "dateModified": "2026-12-10",
   "inLanguage": "en",
   "author": { "@type": "Organization", "name": "VonCMS", "url": "https://getvoncms.com/" },
   "publisher": { "@type": "Organization", "name": "VonCMS", "logo": { "@type": "ImageObject", "url": "https://getvoncms.com/upload/logo2.png" } },
@@ -100,7 +100,7 @@
     <p class="lead">
       A practical path from idea to first published story: plan your coverage, choose hosting, install a publishing CMS, add your team, and keep the site running.
     </p>
-    <p class="guide-meta">Updated 20 November 2026 &middot; Written for VonCMS v1.28.3</p>
+    <p class="guide-meta">Updated 10 December 2026 &middot; Written for VonCMS v1.28.8</p>
   </div>
 </header>
 
@@ -166,7 +166,7 @@
         <li>Download the latest Deploy ZIP from GitHub Releases.</li>
         <li>Extract it into your hosting web root, such as <code>public_html/</code>.</li>
         <li>Create a MySQL database and database user in your hosting control panel.</li>
-        <li>Open <code>https://yourdomain.com/install</code>. Read the setup key from <code>data/install_setup.key</code> using your host's File Manager or SFTP, and enter it in the installer.</li>
+        <li>Open <code>https://yourdomain.com/install</code>. Open <code>data/install_setup.key.php</code> through your host's File Manager or SFTP in a plain-text editor. Enter only the 64-character key below the PHP guard into the installer, not the guard itself. The file is intentionally blocked from browser access.</li>
         <li>Connect the database and create your admin account.</li>
       </ol>
       <p>The <a href="docs.html#install">installation guide</a> covers each step in more detail.</p>

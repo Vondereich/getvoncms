@@ -146,7 +146,7 @@ function inlineMarkdown(value) {
     if (token.startsWith('`')) {
       output += `<code>${escapeHtml(token.slice(1, -1))}</code>`;
     } else if (token.startsWith('**')) {
-      output += `<strong>${escapeHtml(token.slice(2, -2))}</strong>`;
+      output += `<strong>${inlineMarkdown(token.slice(2, -2))}</strong>`;
     } else {
       const destination = safeUrl(match[3].trim().split(/\s+/)[0]);
       output += destination

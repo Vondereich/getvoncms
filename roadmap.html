@@ -34,7 +34,7 @@
   "name": "VonCMS Roadmap | v1.28 Publishing CMS Development",
   "description": "Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.",
   "url": "https://getvoncms.com/roadmap.html",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-10",
   "about": { "@type": "SoftwareApplication", "name": "VonCMS", "applicationCategory": "BusinessApplication" },
   "isPartOf": { "@type": "WebSite", "name": "VonCMS", "url": "https://getvoncms.com/" }
 }
@@ -79,7 +79,7 @@
     <div class="hero-badge">The BluePrint / v1.28.x</div>
     <h1>VonCMS Roadmap</h1>
     <p class="lead">The BluePrint brings editorial planning, leaner public settings, personal Gemini keys for eligible staff, and a Staff Activity Log for the site owner. Follow the released updates and the plans for your publishing workspace.</p>
-    <p class="page-note">Status checked: <time datetime="2026-11-29">29 November 2026</time>. This page covers the v1.28.x series only.</p>
+    <p class="page-note">Status checked: <time datetime="2026-12-10">10 December 2026</time>. Published through v1.28.8. This page covers the v1.28.x series only.</p>
   </div>
 </header>
 <div class="layout shell">
@@ -96,6 +96,9 @@
           <li><a href="#v1-28-3">1.28.3 / Personal AI keys</a></li>
           <li><a href="#v1-28-4">1.28.4 / Staff activity log</a></li>
           <li><a href="#v1-28-5">1.28.5 / Reliability and maintenance</a></li>
+          <li><a href="#v1-28-6">1.28.6 / Publishing maintenance</a></li>
+          <li><a href="#v1-28-7">1.28.7 / Navigation and loading</a></li>
+          <li><a href="#v1-28-8">1.28.8 / Tickers and scroll handling</a></li>
         </ul>
       </div>
       <div class="sidebar-group">
@@ -172,13 +175,43 @@
       </ul>
       <p>Reload any open Post or Page editors after updating. An up-to-date v1.28.4 installation needs no new Database Repair or schema migration for this release. Earlier upgrade requirements still apply. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
     </section>
+    <section id="v1-28-6" data-roadmap-version="1.28.6" data-roadmap-status="released">
+      <h2>v1.28.6: Publishing maintenance</h2>
+      <p><strong>Released 2 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.6">published v1.28.6 update</a> addresses publishing edge cases and runtime maintenance.</p>
+      <ul>
+        <li><strong>Author credit.</strong> Deleting an account keeps its Posts and Pages with the author's last public name as text, without transferring ownership or linking to a removed profile.</li>
+        <li><strong>Comment feedback.</strong> All six themes validate the existing comment-length limits before displaying a new submission. Gravatar fallbacks use normalized SHA-256 identifiers over HTTPS.</li>
+        <li><strong>Runtime maintenance.</strong> Updater diagnostics use the configured PHP error log, invalid cron secrets are rejected, and dependencies receive targeted updates.</li>
+      </ul>
+      <p>An up-to-date v1.28.5 installation needs no new Database Repair or schema migration. Old updater log files are not automatically removed. <a href="docs.html#upgrade">Review the upgrade precautions</a>.</p>
+    </section>
+    <section id="v1-28-7" data-roadmap-version="1.28.7" data-roadmap-status="released">
+      <h2>v1.28.7: Navigation and loading</h2>
+      <p><strong>Released 4 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.7">published v1.28.7 update</a> keeps public navigation and account controls mounted while articles, Pages, and profiles load in-site.</p>
+      <ul>
+        <li><strong>Content-area loading.</strong> A shared pending state keeps the footer below the viewport until content is ready, with route scroll resets before paint.</li>
+        <li><strong>Prism startup.</strong> Removes a global background flash on hard reload while retaining the theme's own colours, grid, and glow effects.</li>
+        <li><strong>Admin feedback.</strong> Admin modules and Quick Edit use delayed spinners without delaying ready content. Session and role checks remain unchanged.</li>
+      </ul>
+      <p>An up-to-date v1.28.6 installation needs no new Database Repair or schema migration. The initial hard-reload header is still rendered by React. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
+    </section>
+    <section id="v1-28-8" data-roadmap-version="1.28.8" data-roadmap-status="released">
+      <h2>v1.28.8: Tickers and scroll handling</h2>
+      <p><strong>Released 10 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.8">published v1.28.8 update</a> restores homepage ticker placement and refines navigation behavior.</p>
+      <ul>
+        <li><strong>Homepage tickers.</strong> TechPress Latest Ticker and Digest Latest Stories return above navigation. Existing visibility, settings, content sources, and links are preserved.</li>
+        <li><strong>Reload and history.</strong> Browsers with the Navigation API start initial loads at the top while retaining native category and fragment Back/Forward positions. Older browsers keep the existing route-reset behavior.</li>
+        <li><strong>Maintenance.</strong> Compatible dependency updates, editor type compatibility, and refreshed installation and upgrade guidance. Persistent navigation and pending-footer fixes remain in place.</li>
+      </ul>
+      <p>An up-to-date v1.28.7 installation needs no new Database Repair or schema migration. Apply the complete Deploy package and reload open browser tabs. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
+    </section>
     <section id="interface-languages">
       <h2>Interface languages: on hold</h2>
-      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in v1.28.5 and are not required for the remaining v1.28.x maintenance releases.</p>
+      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in the published v1.28.0 through v1.28.8 releases and are not required for subsequent maintenance releases.</p>
     </section>
     <section id="delivery">
       <h2>One release at a time.</h2>
-      <p>Each feature has its own verification before release. Later planned work does not have to be finished for an earlier, verified slice to ship. The v1.28.6 and later slots are reserved for maintenance, compatibility, security, and confirmed regression fixes.</p>
+      <p>Each feature has its own verification before release. Later planned work does not have to be finished for an earlier, verified slice to ship. Releases v1.28.6 through v1.28.8 focus on maintenance, compatibility, and confirmed regressions. Further maintenance work is listed only when its scope is confirmed.</p>
       <p>Looking for features you can use now? <a href="whats-new.html">Read the published release notes</a> or <a href="docs.html">check the current documentation</a>. Roadmap entries are not download availability.</p>
     </section>
   </main>
