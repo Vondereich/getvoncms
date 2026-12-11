@@ -117,39 +117,6 @@
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
-  function stripInlineMarkdown(value) {
-    return value
-      .replace(/<img\b[^>]*>/gi, '')
-      .replace(/!\[([^\]]*)\]\([^)]*\)/g, '')
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/[*_~`>#]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function extractSummary(markdown) {
-    if (typeof markdown !== 'string') return '';
-
-    const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
-    let inCodeBlock = false;
-
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (line.startsWith('```')) {
-        inCodeBlock = !inCodeBlock;
-        continue;
-      }
-      if (inCodeBlock || !line) continue;
-      if (/^(#{1,6}\s|[-*+]\s|\d+\.\s|>|---+$)/.test(line)) continue;
-      if (parseReleaseImage(line)) continue;
-
-      const summary = stripInlineMarkdown(line);
-      if (summary.length >= 35) return summary;
-    }
-
-    return '';
-  }
-
   function appendInlineMarkdown(parent, value) {
     const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|!\[([^\]\n]*)\]\((https:\/\/[^\s)\n]+)(?:\s+["'][^"']*["'])?\)|<img\b([^>\n]*)\/?>|\[([^\]\n]+)\]\([^)\n]+\))/gi;
     let lastIndex = 0;
@@ -417,12 +384,9 @@
     const releaseDate = formatDate(latest.published_at);
     const releaseName = latest.name || latest.tag_name;
     const displayVersion = formatVersion(latest.tag_name);
-    const summary = extractSummary(latest.body);
-
     setText('[data-release-version]', displayVersion);
     if (releaseDate) setText('[data-release-date]', releaseDate);
     setText('[data-release-name]', releaseName);
-    if (summary) setText('[data-release-summary]', summary);
     setHref('[data-release-page]', latest.html_url);
     updateRecentReleases(stableReleases);
 
@@ -438,10 +402,6 @@
       const destination = toSafeUrl(asset?.browser_download_url);
       if (destination) link.href = destination;
     });
-    if (summary && body?.firstElementChild?.tagName === 'P' && body.firstElementChild.textContent === summary) {
-      body.firstElementChild.remove();
-    }
-
     const sync = document.querySelector('[data-release-sync]');
     if (sync) {
       sync.dataset.state = sourceLabel === 'live' ? 'live' : 'cached';

@@ -10,7 +10,6 @@
 .release-heading > a { flex-shrink: 0; margin-bottom: 4px; font-size: 13px; }
 .release-intro { margin-top: 18px; font-size: 16px; line-height: 1.7; }
 .release-main { width: min(var(--shell), calc(100% - 64px)); margin-inline: auto; padding: 24px 0 70px; }
-.release-lead { margin-top: 24px; max-width: 74ch; color: var(--navy); font-weight: 550; }
 .release-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 30px 0 0; border-top: 1px solid rgba(255,255,255,.28); padding-top: 22px; }
 .release-facts div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.28); }
 .release-facts div:first-child { padding-left: 0; border-left: 0; }

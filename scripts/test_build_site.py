@@ -240,7 +240,9 @@ class ReleaseSyncTests(unittest.TestCase):
                 "draft": False, "prerelease": False, "tag_name": "v.1.28.3", "name": "VonCMS v1.28.3",
                 "html_url": "https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.3",
                 "published_at": "2026-11-14T10:04:49Z", "updated_at": "2026-11-15T09:00:00Z",
-                "body": "A publishing release with personal AI keys and targeted corrections.", "assets": [],
+                "body": "A publishing release with personal AI keys and targeted corrections.\n\n"
+                        "## Updating\n\nAn up-to-date v1.28.2 installation needs no new migration.",
+                "assets": [],
             }
             loader = ('globalThis.fetch = async () => ({ok: true, json: async () => '
                       + json.dumps([release]) + '}); await import(' + json.dumps(script.as_uri()) + ');')
@@ -250,6 +252,11 @@ class ReleaseSyncTests(unittest.TestCase):
             page = (root / "whats-new.html").read_text(encoding="utf-8")
             self.assertIn('"dateModified": "2026-11-15T09:00:00.000Z"', page)
             self.assertIn('"softwareVersion": "1.28.3"', (root / "index.html").read_text(encoding="utf-8"))
+            self.assertNotIn("data-release-summary", page)
+            self.assertNotIn("The latest VonCMS release for publishers and journalists", page)
+            self.assertEqual(page.count("A publishing release with personal AI keys and targeted corrections."), 1)
+            self.assertEqual(page.count("An up-to-date v1.28.2 installation needs no new migration."), 1)
+            self.assertLess(page.index("A publishing release with personal AI keys"), page.index("<h3>Updating</h3>"))
             failed_loader = ('globalThis.fetch = async () => { throw new Error("offline fixture"); }; await import('
                              + json.dumps(script.as_uri()) + ');')
             failed = subprocess.run(["node", "--input-type=module", "-e", failed_loader], capture_output=True, text=True, timeout=15)

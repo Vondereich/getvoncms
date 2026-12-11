@@ -107,33 +107,6 @@ function formatDate(value) {
   });
 }
 
-function stripInlineMarkdown(value) {
-  return value
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/[*_~`>#]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function extractSummary(markdown) {
-  if (typeof markdown !== 'string') return '';
-  let inCodeBlock = false;
-
-  for (const rawLine of markdown.replace(/\r\n?/g, '\n').split('\n')) {
-    const line = rawLine.trim();
-    if (line.startsWith('```')) {
-      inCodeBlock = !inCodeBlock;
-      continue;
-    }
-    if (inCodeBlock || !line || /^(#{1,6}\s|[-*+]\s|\d+\.\s|>|---+$)/.test(line)) continue;
-    const summary = stripInlineMarkdown(line);
-    if (summary.length >= 35) return summary;
-  }
-
-  return '';
-}
-
 function inlineMarkdown(value) {
   const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\[([^\]\n]+)\]\(([^)\n]+)\))/g;
   let output = '';
@@ -305,25 +278,19 @@ async function syncReleaseFallback() {
 
   const date = formatDate(latest.published_at) || 'Latest stable release';
   const name = latest.name || latest.tag_name;
-  const summary = extractSummary(latest.body) || `The latest VonCMS release for publishers and journalists: ${version}.`;
   const assets = Array.isArray(latest.assets) ? latest.assets : [];
   const deployAsset = assets.find(asset => /deploy.*\.zip$/i.test(asset.name || ''));
   const sourceAsset = assets.find(asset => /source.*\.zip$/i.test(asset.name || ''));
   const deployUrl = safeUrl(deployAsset?.browser_download_url) || releaseUrl;
   const sourceUrl = safeUrl(sourceAsset?.browser_download_url) || releaseUrl;
   const renderedBody = renderMarkdown(latest.body);
-  const summaryParagraph = `<p>${inlineMarkdown(summary)}</p>`;
-  const bodyMarkup = renderedBody.startsWith(summaryParagraph)
-    ? renderedBody.slice(summaryParagraph.length).trimStart()
-    : renderedBody;
   const page = await readFile(pagePath, 'utf8');
 
   let next = page;
-  next = replaceInner(next, /(<p class="release-lead" data-release-summary>)[\s\S]*?(<\/p>)/, `\n        ${escapeHtml(summary)}\n      `);
   next = replaceInner(next, /(<dd data-release-version>)[\s\S]*?(<\/dd>)/, escapeHtml(version));
   next = replaceInner(next, /(<dd data-release-date>)[\s\S]*?(<\/dd>)/, escapeHtml(date));
   next = replaceInner(next, /(<h2 id="release-title" data-release-name>)[\s\S]*?(<\/h2>)/, escapeHtml(name));
-  next = replaceInner(next, /(<div class="release-body" data-release-body>)[\s\S]*?(<\/div>\s*<\/article>)/, `\n        ${bodyMarkup}\n      `);
+  next = replaceInner(next, /(<div class="release-body" data-release-body>)[\s\S]*?(<\/div>\s*<\/article>)/, `\n        ${renderedBody}\n      `);
   next = next.replace(/https:\/\/github\.com\/Vondereich\/VonCMS\/releases\/download\/[^"\s]+\/VonCMS_[^"\s]+_Deploy\.zip/g, deployUrl);
   next = next.replace(/https:\/\/github\.com\/Vondereich\/VonCMS\/releases\/download\/[^"\s]+\/VonCMS_[^"\s]+_Source\.zip/g, sourceUrl);
   next = next.replace(/(<a href=")https:\/\/github\.com\/Vondereich\/VonCMS\/releases\/tag\/[^"\s]+(" rel="noopener noreferrer" data-release-page>Original notes<\/a>)/, `$1${releaseUrl}$2`);
