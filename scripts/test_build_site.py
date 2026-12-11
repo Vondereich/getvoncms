@@ -9,7 +9,7 @@ import unittest
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
-from build_site import ASSETS, PAGES, build, canonical_home_links, inline_stylesheets, release_sitemap
+from build_site import ASSETS, PAGES, build, canonical_home_links, inline_bootstraps, inline_stylesheets, release_sitemap
 
 
 class BuildSiteTests(unittest.TestCase):
@@ -84,6 +84,39 @@ class BuildSiteTests(unittest.TestCase):
         comment = '<!-- <link rel="stylesheet" href="missing.css"> -->'
         result = inline_stylesheets(comment + '<link rel="stylesheet" href="css/test.css">', self.root)
         self.assertTrue(result.startswith(comment))
+
+    def test_only_opt_in_local_bootstraps_are_inlined_in_place(self):
+        (self.root / "bootstrap.js").write_text('window.ready = "A & B";', encoding="utf-8")
+        source = ('<!-- <script src="missing.js" data-inline></script> -->'
+                  '<script src="bootstrap.js?v=1" data-inline></script>'
+                  '<script src="deferred.js" defer></script><script>mount();</script>')
+        result = inline_bootstraps(source, self.root)
+        self.assertIn('<script data-inline-source="bootstrap.js?v=1">\nwindow.ready = "A & B";\n</script>', result)
+        self.assertTrue(result.startswith('<!-- <script src="missing.js" data-inline></script> -->'))
+        self.assertTrue(result.endswith('<script src="deferred.js" defer></script><script>mount();</script>'))
+        self.assertEqual(inline_bootstraps(result, self.root), result)
+
+    def test_inline_bootstraps_reject_unsafe_paths_attributes_and_content(self):
+        for href in ("https://example.com/a.js", "//example.com/a.js", "/a.js", "../a.js", "missing.js"):
+            with self.subTest(href=href), self.assertRaises(ValueError):
+                inline_bootstraps(f'<script src="{href}" data-inline></script>', self.root)
+        (self.root / "bootstrap.js").write_text('const bad = "</ScRiPt>";', encoding="utf-8")
+        for attributes in ('src="bootstrap.js" data-inline', 'src="bootstrap.js" data-inline defer',
+                           'src="bootstrap.js" data-inline onload="run()"', 'data-inline'):
+            with self.subTest(attributes=attributes), self.assertRaises(ValueError):
+                inline_bootstraps(f'<script {attributes}></script>', self.root)
+        (self.root / "bootstrap.js").write_text('window.ready = true;', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            inline_bootstraps('<script src="bootstrap.js" data-inline>run();</script>', self.root)
+        with self.assertRaises(ValueError):
+            inline_bootstraps('<script src="bootstrap.js" data-inline>', self.root)
+
+    def test_hero_time_selection_and_lifecycle(self):
+        workspace = Path(__file__).resolve().parent.parent
+        checked = subprocess.run(["node", str(workspace / "scripts/test-hero-time.cjs")],
+                                 capture_output=True, text=True, timeout=20)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        self.assertIn("Hero time checks passed", checked.stdout)
 
     def test_home_links_keep_fragments_queries_and_attributes(self):
         source = ('<a href="index.html" class="brand">Home</a>'
@@ -179,6 +212,9 @@ class BuildSiteTests(unittest.TestCase):
                 (self.root / name / "main.js").write_text("// Example")
             elif not (self.root / name).exists():
                 (self.root / name).write_text("Example")
+        (self.root / "js/hero.js").write_text("window.heroReady = true;", encoding="utf-8")
+        with (self.root / "index.html").open("a", encoding="utf-8") as homepage:
+            homepage.write('<script src="js/hero.js" data-inline></script>')
         (self.root / ".git").mkdir()
         (self.root / ".git/config").write_text("Not public")
         (self.root / "private.txt").write_text("Not public")
@@ -187,6 +223,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual({p.name for p in output.iterdir()}, set(PAGES + ASSETS))
         self.assertTrue((output / "upload/fonts/test.woff2").is_file())
         self.assertNotIn('rel="stylesheet"', (output / "index.html").read_text())
+        self.assertIn('data-inline-source="js/hero.js"', (output / "index.html").read_text())
+        self.assertIn('window.heroReady = true;', (output / "index.html").read_text())
         self.assertIn('href="/#product"', (output / "docs.html").read_text())
         self.assertIn('href="index.html#product"', (self.root / "docs.html").read_text())
         with self.assertRaises(ValueError):

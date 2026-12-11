@@ -1,4 +1,4 @@
-"""Build Pages HTML with local styles inlined, preserving the editable source files."""
+"""Build Pages HTML with local styles and opt-in bootstraps inlined."""
 import argparse
 from datetime import date
 from html import escape
@@ -53,15 +53,25 @@ class PageMarkup(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.links = []
         self.home_links = []
+        self.scripts = []
+        self.inline_script = None
+        self.source = source
         self.schema = None
         self.release_modified = None
         self.line_offsets = [0]
         for line in source.splitlines(keepends=True):
             self.line_offsets.append(self.line_offsets[-1] + len(line))
         self.feed(source)
+        if self.inline_script is not None:
+            raise ValueError("Inline bootstrap is missing its closing script tag")
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "script" and "data-inline" in attrs:
+            if set(attrs) != {"src", "data-inline"} or not attrs.get("src"):
+                raise ValueError("Inline bootstraps require only src and data-inline")
+            line, column = self.getpos()
+            self.inline_script = (self.line_offsets[line - 1] + column, attrs)
         if tag == "script" and attrs.get("type") == "application/ld+json":
             self.schema = []
         stylesheet = tag == "link" and attrs.get("rel") == "stylesheet"
@@ -82,10 +92,18 @@ class PageMarkup(HTMLParser):
     handle_startendtag = handle_starttag
 
     def handle_data(self, value):
+        if self.inline_script is not None and value.strip():
+            raise ValueError("External inline bootstraps must have an empty body")
         if self.schema is not None:
             self.schema.append(value)
 
     def handle_endtag(self, tag):
+        if tag == "script" and self.inline_script is not None:
+            line, column = self.getpos()
+            end = self.source.index(">", self.line_offsets[line - 1] + column) + 1
+            start, attrs = self.inline_script
+            self.scripts.append((start, end, attrs))
+            self.inline_script = None
         if tag == "script" and self.schema is not None:
             data = json.loads("".join(self.schema))
             if (data.get("@type") == "WebPage"
@@ -112,6 +130,17 @@ def canonical_home_links(source):
         attributes = "".join(f" {name}" if value is None else f' {name}="{escape(value, quote=True)}"'
                              for name, value in attrs.items())
         source = source[:start] + f"<a{attributes}>" + source[end:]
+    return source
+
+
+def inline_bootstraps(source, root):
+    for start, end, attrs in reversed(PageMarkup(source).scripts):
+        href = attrs["src"]
+        script = local_asset(root, href).read_text(encoding="utf-8")
+        if "</script" in script.lower():
+            raise ValueError(f"Unsupported inline bootstrap content: {href}")
+        markup = f'<script data-inline-source="{escape(href, quote=True)}">\n{script}\n</script>'
+        source = source[:start] + markup + source[end:]
     return source
 
 
@@ -148,7 +177,7 @@ def build(source, output):
         raise ValueError("Build output must not overwrite the source or its assets")
     if output.exists() and any(output.iterdir()):
         raise ValueError("Build output directory must be empty")
-    html = {name: canonical_home_links(inline_stylesheets((source / name).read_text(encoding="utf-8"), source))
+    html = {name: canonical_home_links(inline_bootstraps(inline_stylesheets((source / name).read_text(encoding="utf-8"), source), source))
             for name in PAGES}
     sitemap = release_sitemap((source / "sitemap.xml").read_text(encoding="utf-8"), html["whats-new.html"])
     output.mkdir(parents=True, exist_ok=True)
