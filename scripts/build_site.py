@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 PAGES = ("index.html", "docs.html", "philosophy.html", "whats-new.html", "roadmap.html",
          "guides.html", "start-a-news-website.html", "wordpress-alternative-for-news.html", "newspack-alternative.html",
-         "enterprise-news-cms-alternative.html", "privacy.html")
+         "enterprise-news-cms-alternative.html", "privacy.html", "compare.html")
 ASSETS = ("CNAME", "404.html", "robots.txt", "sitemap.xml", "css", "js", "upload")
 CSS_URL = re.compile(r"url\(\s*(['\"])([^'\"]+)\1\s*\)", re.IGNORECASE)
 

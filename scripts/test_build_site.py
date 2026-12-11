@@ -13,9 +13,10 @@ from build_site import ASSETS, PAGES, build, canonical_home_links, inline_styles
 
 
 class BuildSiteTests(unittest.TestCase):
-    def test_roadmap_and_privacy_are_in_public_manifest(self):
+    def test_roadmap_privacy_and_comparison_are_in_public_manifest(self):
         self.assertIn("roadmap.html", PAGES)
         self.assertIn("privacy.html", PAGES)
+        self.assertIn("compare.html", PAGES)
         self.assertEqual(len(PAGES), len(set(PAGES)))
 
     def test_error_page_is_noindex_and_uses_safe_recovery_links(self):

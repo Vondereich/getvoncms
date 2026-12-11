@@ -112,7 +112,7 @@ class Page(HTMLParser):
 def check(root):
     names = ("index.html", "docs.html", "philosophy.html", "whats-new.html", "roadmap.html",
          "guides.html", "start-a-news-website.html", "wordpress-alternative-for-news.html", "newspack-alternative.html",
-         "enterprise-news-cms-alternative.html", "privacy.html")
+         "enterprise-news-cms-alternative.html", "privacy.html", "compare.html")
     pages = {name: Page((root / name).read_text(encoding="utf-8")) for name in names}
     errors = []
 
@@ -187,17 +187,28 @@ def check(root):
     require(len({p.metadata.get('description', [''])[0] for p in pages.values()}) == len(pages),
             "Duplicate descriptions")
     home = pages["index.html"]
+    home_sections = [key for key in home.ids if key in {"why", "product", "publishing", "install", "faq", "get-voncms"}]
+    require(home_sections == ["why", "product", "publishing", "install", "faq", "get-voncms"],
+            "Homepage: benefits, product, workflow and next steps are out of order")
+    require("compare.html" in home.links and not home.comparison_buttons,
+            "Homepage: link to the full comparison instead of duplicating its table")
+    require("blueprint" in home.ids and "compare-options" in home.ids,
+            "Homepage: preserve existing BluePrint and comparison anchors")
+    roadmap_previews = {image.get("src") for image in pages["roadmap.html"].images}
+    require({"upload/calendar.webp", "upload/new-dropdown.webp"} <= roadmap_previews,
+            "Roadmap: missing relocated BluePrint screenshots")
+    comparison = pages["compare.html"]
     comparison_keys = ["wordpress", "ghost", "emdash", "grav", "statamic", "strapi", "payload", "october"]
-    require([b["data-compare"] for b in home.comparison_buttons] == comparison_keys,
-            "Homepage: comparison controls missing or duplicated")
-    require(home.comparison_headers == comparison_keys,
-            "Homepage: comparison column headings do not match controls")
-    require(sum(b.get("aria-pressed") == "true" for b in home.comparison_buttons) == 1,
-            "Homepage: expected one selected comparison")
+    require([b["data-compare"] for b in comparison.comparison_buttons] == comparison_keys,
+            "Comparison: controls missing or duplicated")
+    require(comparison.comparison_headers == comparison_keys,
+            "Comparison: column headings do not match controls")
+    require(sum(b.get("aria-pressed") == "true" for b in comparison.comparison_buttons) == 1,
+            "Comparison: expected one selected CMS")
     for key in comparison_keys:
-        cells = [c for c in home.comparison_cells if c["data-cms"] == key]
+        cells = [c for c in comparison.comparison_cells if c["data-cms"] == key]
         require(len(cells) == 4 and all(c.get("data-label") for c in cells),
-                f"Homepage: incomplete or unlabeled comparison for {key}")
+                f"Comparison: incomplete or unlabeled cells for {key}")
     required_guides = {
         "API.md", "CUSTOM_FONTS.md", "DATABASE_MANAGER.md", "EXTENSION_DEVELOPMENT.md",
         "FEATURES.md", "INSTALL.md", "LICENSE.md", "MANUAL.md", "ROUTING.md",
