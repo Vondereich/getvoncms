@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <title>How to Start a News Website on Your Own Hosting | VonCMS</title>
-<meta name="description" content="Plan, install, and launch a news website on PHP and MySQL hosting. A step-by-step guide covering hosting, setup, staff roles, SEO, and backups." />
+<meta name="description" content="Plan news website hosting for a self-hosted CMS. Compare shared hosting and VPS, check server requirements, and see VonCMS in use at SkripGlobal." />
 <link rel="icon" type="image/x-icon" href="upload/icon.ico?v=20260811">
 <link rel="apple-touch-icon" href="upload/apple-touch-icon.png">
 
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://getvoncms.com/start-a-news-website.html" />
 <meta property="og:title" content="How to Start a News Website on Your Own Hosting | VonCMS" />
-<meta property="og:description" content="Plan, install, and launch a news website on PHP and MySQL hosting. A step-by-step guide covering hosting, setup, staff roles, SEO, and backups." />
+<meta property="og:description" content="Plan news website hosting for a self-hosted CMS. Compare shared hosting and VPS, check server requirements, and see VonCMS in use at SkripGlobal." />
 <meta property="og:site_name" content="VonCMS" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg" />
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://getvoncms.com/start-a-news-website.html" />
 <meta name="twitter:title" content="How to Start a News Website on Your Own Hosting | VonCMS" />
-<meta name="twitter:description" content="Plan, install, and launch a news website on PHP and MySQL hosting. A step-by-step guide covering hosting, setup, staff roles, SEO, and backups." />
+<meta name="twitter:description" content="Plan news website hosting for a self-hosted CMS. Compare shared hosting and VPS, check server requirements, and see VonCMS in use at SkripGlobal." />
 <meta name="twitter:image" content="https://getvoncms.com/upload/og-voncms-1200x630.jpg" />
 <meta name="twitter:image:alt" content="Vorro, the VonCMS owl mascot, writing a news story at a laptop" />
 
@@ -34,12 +34,12 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to Start a News Website on Your Own Hosting",
-  "description": "Plan, install, and launch a news website on PHP and MySQL hosting. A step-by-step guide covering hosting, setup, staff roles, SEO, and backups.",
+  "description": "Plan news website hosting for a self-hosted CMS. Compare shared hosting and VPS, check server requirements, and see VonCMS in use at SkripGlobal.",
   "url": "https://getvoncms.com/start-a-news-website.html",
   "mainEntityOfPage": "https://getvoncms.com/start-a-news-website.html",
   "image": "https://getvoncms.com/upload/og-voncms-1200x630.jpg",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-11",
   "inLanguage": "en",
   "author": { "@type": "Organization", "name": "VonCMS", "url": "https://getvoncms.com/" },
   "publisher": { "@type": "Organization", "name": "VonCMS", "logo": { "@type": "ImageObject", "url": "https://getvoncms.com/upload/logo2.png" } },
@@ -98,9 +98,9 @@
     <div class="hero-badge">Guide</div>
     <h1>How to start a news website on your own hosting.</h1>
     <p class="lead">
-      A practical path from idea to first published story: plan your coverage, choose hosting, install a publishing CMS, add your team, and keep the site running.
+      A practical guide to news website hosting and your first published story: choose a server, install a publishing CMS, add your team, and keep the site running.
     </p>
-    <p class="guide-meta">Updated 10 December 2026 &middot; Written for VonCMS v1.28.8</p>
+    <p class="guide-meta">Updated 11 December 2026 &middot; Written for VonCMS v1.28.8</p>
   </div>
 </header>
 
@@ -113,7 +113,7 @@
       <ul class="sidebar-links">
         <li><a href="#overview" class="active">Overview</a></li>
         <li><a href="#plan">1. Plan Coverage</a></li>
-        <li><a href="#hosting">2. Domain &amp; Hosting</a></li>
+        <li><a href="#hosting">2. News Website Hosting</a></li>
         <li><a href="#install">3. Install</a></li>
         <li><a href="#setup">4. Set Up the Site</a></li>
         <li><a href="#team">5. Add Your Team</a></li>
@@ -124,7 +124,9 @@
     <div class="sidebar-group">
       <div class="sidebar-label">More</div>
       <ul class="sidebar-links">
+        <li><a href="#in-use">SkripGlobal in Use</a></li>
         <li><a href="#costs">What It Costs</a></li>
+        <li><a href="#references">Hosting References</a></li>
         <li><a href="#next">Next Steps</a></li>
       </ul>
     </div>
@@ -145,9 +147,9 @@
     </section>
 
     <section id="hosting">
-      <h2>2. Choose a domain and hosting</h2>
-      <p>Register a short domain that matches your publication's name. Then choose hosting. A self-hosted news website gives you control over your content and database, but your publication is responsible for keeping it running.</p>
-      <p>VonCMS runs on ordinary PHP and MySQL hosting, including many shared hosting plans:</p>
+      <h2>2. News website hosting: what to check</h2>
+      <p>Choose hosting that supports your CMS, your publishing workload, and the traffic you expect. VonCMS is the publishing software, not a hosting service: you arrange the server, domain, backups, and maintenance yourself.</p>
+      <p>Register a domain that matches your publication's name. For the website itself, VonCMS can run on compatible PHP and MySQL hosting, including shared hosting plans that meet these requirements:</p>
       <div class="tech-spec">
         <header><span>Hosting checklist</span><span>VonCMS runtime</span></header>
         <div class="tech-line"><span class="tech-label">PHP</span><span class="tech-val">8.2 minimum; 8.3 or newer recommended, with the DOM extension enabled.</span></div>
@@ -156,7 +158,33 @@
         <div class="tech-line"><span class="tech-label">Not needed</span><span class="tech-val">Node.js, npm, or a separate frontend server.</span></div>
         <div class="tech-line"><span class="tech-label">HTTPS</span><span class="tech-val">Use an SSL certificate from your host. Most hosts include one.</span></div>
       </div>
-      <p>Ask your host whether these are available before you buy. See the full <a href="docs.html#requirements">hosting requirements</a>.</p>
+      <p>These are compatibility requirements, not a traffic or uptime guarantee. Choose security-patched PHP and database builds maintained by your provider. Updating the CMS does not update the server. Check the full <a href="docs.html#requirements">hosting requirements</a> before you buy.</p>
+
+      <h3 id="shared-or-vps">Shared hosting or a VPS for a news website?</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <caption>Choose by workload and support, not just the plan name</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">When to consider it</th><th scope="col">What to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shared hosting</th><td>A new or smaller publication whose workload fits the plan's resource limits.</td><td>PHP and database compatibility, CPU and memory limits, concurrent PHP requests, backups, and support when limits are reached.</td></tr>
+            <tr><th scope="row">Managed or self-managed VPS</th><td>You need more control or resources than the shared plan provides, and have a budget for server management.</td><td>Who handles operating-system updates, PHP, database maintenance, monitoring, security, and restores. A VPS is not automatically faster.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>There is no reliable visitor limit that applies to every news site. Image sizes, caching, simultaneous readers, bots, and editorial activity all affect the workload. Test representative articles on your intended setup before a launch or campaign.</p>
+
+      <h3 id="traffic-spikes">Prepare for traffic spikes and use caching carefully</h3>
+      <p>A widely shared story can bring many readers at once. Ask your host how it handles those peaks and how you can see resource usage, errors, and slow requests. Watch the origin server as well as the public page's loading time.</p>
+      <p>A CDN can cache suitable public assets closer to readers and reduce requests to your hosting. It does not replace the PHP server or database. Keep admin screens, logins, and personalized responses out of shared public caches. Follow the CMS and provider's cache rules rather than enabling a blanket cache-everything rule.</p>
+
+      <h3 id="host-questions">Questions to ask your hosting provider</h3>
+      <ul>
+        <li><strong>Resource limits:</strong> what happens when CPU, memory, concurrent requests, or database connections reach the plan's limit?</li>
+        <li><strong>Backups:</strong> how often are files and the database copied, how long are copies kept, and is restoring them included? Keep an off-server copy and test a restore too.</li>
+        <li><strong>Publishing operations:</strong> can you use a staging site, SFTP or File Manager, and cron jobs if your scheduled publishing setup needs them?</li>
+        <li><strong>Maintenance:</strong> who manages HTTPS certificates and security updates, and how do you request help during an outage?</li>
+      </ul>
+      <p>Before going live, make a complete <a href="docs.html#database">backup and recovery plan</a>. Include the database, uploads, configuration, and any private credential files required by the features you enable.</p>
     </section>
 
     <section id="install">
@@ -216,6 +244,16 @@
       <p>If you would rather not handle this yourself, arrange help from a developer or hosting provider.</p>
     </section>
 
+    <section id="in-use">
+      <h2>See VonCMS in use at SkripGlobal</h2>
+      <p><a href="https://skripglobal.com/" rel="noopener noreferrer">SkripGlobal</a> is a live news publication running on VonCMS, covering Malaysian and international stories. Browse its homepage, follow a category, and open a full article to see the reader-facing side of a working publication.</p>
+      <p>The <a href="index.html#view-public">Public site view on the VonCMS homepage</a> shows SkripGlobal using TechPress. The Dashboard and Editor views alongside it show the VonCMS workspace. The live publication is open to readers; it is not a public admin demo.</p>
+      <h3>How the publishing workflow fits together</h3>
+      <p>In VonCMS, a Writer can prepare a draft and submit it for staff review. Authorized reviewers can return it for changes, schedule it, or publish it to the public website. Follow the <a href="docs.html#workflow">editorial workflow guide</a> to set up that path for your own team.</p>
+      <figure class="doc-figure"><img class="lightbox-trigger" src="upload/voncms-editor-1288-redacted.webp" srcset="upload/voncms-editor-1288-redacted-640.webp 640w, upload/voncms-editor-1288-redacted-960.webp 960w, upload/voncms-editor-1288-redacted.webp 1920w" sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1264px) calc(100vw - 334px), 930px" alt="VonCMS article editor showing sample content, formatting tools, and publishing checks, with the admin identity obscured" width="1920" height="957" loading="lazy" decoding="async"><figcaption>VonCMS editor with sample content and the administrator identity obscured. This product screenshot illustrates the workspace, not SkripGlobal's private editorial process.</figcaption></figure>
+      <p>A live example shows what readers can explore. It is not a benchmark or a promise that a particular hosting plan will support your workload.</p>
+    </section>
+
     <section id="costs">
       <h2>What it costs</h2>
       <p>VonCMS is free, open source software under GPL-3.0-only. Your running costs are:</p>
@@ -225,6 +263,16 @@
         <li>Optional services you choose, such as email delivery, an AI provider key, or developer help.</li>
       </ul>
       <p>Comparing this with a managed platform? Read <a href="newspack-alternative.html">Newspack vs a self-hosted CMS</a>.</p>
+    </section>
+
+    <section id="references">
+      <h2>Hosting references</h2>
+      <ul>
+        <li><a href="https://github.com/Vondereich/VonCMS/blob/main/docs/INSTALL.md" rel="noopener noreferrer">VonCMS installation guide</a>: runtime requirements, PHP extensions, HTTPS, and optional cron setup.</li>
+        <li><a href="https://github.com/Vondereich/VonCMS/blob/main/docs/VPS.md" rel="noopener noreferrer">VonCMS VPS deployment guide</a>: server configuration, including Nginx routing and protection rules.</li>
+        <li><a href="https://www.php.net/supported-versions.php" rel="noopener noreferrer">PHP supported versions</a>: check runtime support before choosing or renewing a plan.</li>
+        <li><a href="https://www.cloudflare.com/learning/cdn/what-is-a-cdn/" rel="noopener noreferrer">How a CDN works</a>: caching and why a CDN does not replace web hosting.</li>
+      </ul>
     </section>
 
     <section id="next">
