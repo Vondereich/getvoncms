@@ -118,6 +118,41 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual(checked.returncode, 0, checked.stderr)
         self.assertIn("Hero time checks passed", checked.stdout)
 
+    def test_product_tab_panels_use_generic_wrappers_and_semantic_figures(self):
+        class ProductMarkup(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.panels = []
+                self.current = None
+                self.tabs = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "a" and attrs.get("id", "").startswith("tab-"):
+                    self.tabs.append((attrs["id"], attrs.get("href")))
+                if "product-panel" in attrs.get("class", "").split():
+                    self.current = {"tag": tag, "attrs": attrs, "figures": 0, "captions": 0, "images": 0}
+                    self.panels.append(self.current)
+                if self.current is not None:
+                    for name, element in (("figures", "figure"), ("captions", "figcaption"), ("images", "img")):
+                        self.current[name] += tag == element
+
+            def handle_endtag(self, tag):
+                if self.current is not None and tag == self.current["tag"]:
+                    self.current = None
+
+        page = ProductMarkup()
+        page.feed((Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8"))
+        views = ("dashboard", "editor", "ai", "public")
+        self.assertEqual(page.tabs, [(f"tab-{view}", f"#view-{view}") for view in views])
+        self.assertEqual(len(page.panels), len(views))
+        for panel, view in zip(page.panels, views):
+            with self.subTest(view=view):
+                self.assertEqual(panel["tag"], "div", "tabpanel requires a compatible generic wrapper")
+                self.assertEqual(panel["attrs"]["id"], f"view-{view}")
+                self.assertEqual(panel["attrs"]["data-view"], view)
+                self.assertEqual((panel["figures"], panel["captions"], panel["images"]), (1, 1, 1))
+
     def test_home_links_keep_fragments_queries_and_attributes(self):
         source = ('<a href="index.html" class="brand">Home</a>'
                   '<a href="./index.html?from=nav&amp;view=all#product" aria-current="page">Product</a>')
