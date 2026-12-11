@@ -16,7 +16,8 @@
 .hero-release span { color: #c4cee0; }
 .home-section { padding-block: 76px; scroll-margin-top: 88px; }
 .home-section.soft { background: var(--paper); }
-#product { padding-top: 44px; }
+#product { padding-top: 44px; padding-bottom: 32px; }
+#publishing { padding-top: 32px; }
 .product-heading { grid-template-columns: 1fr 1fr; align-items: center; gap: 8px 48px; margin-bottom: 24px; }
 .product-heading .section-kicker { grid-column: 1; margin-bottom: 0; }
 .product-heading h2 { grid-column: 1; grid-row: 2; font-size: 36px; }

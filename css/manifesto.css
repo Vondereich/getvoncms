@@ -19,6 +19,8 @@
 .subpage-masthead .page-note { color: #c4cee0; }
 .layout > main { min-width: 0; padding: 50px 0 64px; }
 .layout main section { padding-block: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 95px; }
+.layout > main > section:first-child { padding-top: 0; }
+.layout > main > section > :last-child { margin-bottom: 0; }
 .layout main h2 { font-size: 31px; margin-bottom: 18px; }
 .layout main h2::before { content: none; }
 .layout main p { max-width: 75ch; margin-bottom: 18px; }
