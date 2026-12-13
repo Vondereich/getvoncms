@@ -61,7 +61,7 @@ try {
         const period = hour >= 7 && hour < 17 ? 'day' : hour >= 17 && hour < 19 ? 'sunset' : 'night';
         const preload = test.document.head.children[0];
         assert.equal(image.dataset.heroPeriod, period, `${zone} ${hour}:${minute}`);
-        assert.equal(image.src, `upload/${expectedBase[period]}.webp`);
+        assert.equal(image.src, `upload/hero/${expectedBase[period]}.webp`);
         assert.equal(image.src, preload.href);
         assert.equal(image.srcset, preload.imageSrcset);
         assert.equal(image.sizes, preload.imageSizes);
@@ -113,14 +113,14 @@ try {
   assert.equal(image.dataset.heroPeriod, 'sunset');
   assert.equal(lifecycle.timers.size, 1);
   image.onerror();
-  assert.equal(image.src, 'upload/journalism.webp');
+  assert.equal(image.src, 'upload/hero/journalism.webp');
   assert.equal(image.dataset.heroPeriod, 'fallback');
   assert.equal(image.srcset, undefined);
   assert.equal(image.onerror, null, 'No repeated fallback loop');
   lifecycle.setTime('2026-12-12T19:00:00+08:00');
   lifecycle.tick();
   assert.equal(image.dataset.heroPeriod, 'night');
-  assert.equal(image.src, 'upload/journalism-night-v2.webp');
+  assert.equal(image.src, 'upload/hero/journalism-night-v2.webp');
   checks += 5;
 
   const hidden = fixture('2026-12-11T11:00:00+08:00', true);

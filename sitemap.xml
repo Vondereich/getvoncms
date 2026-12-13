@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://getvoncms.com/roadmap.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://getvoncms.com/guides.html</loc>
@@ -47,5 +47,13 @@
   <url>
     <loc>https://getvoncms.com/compare.html</loc>
     <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://getvoncms.com/blog.html</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://getvoncms.com/one-year-of-voncms.html</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>

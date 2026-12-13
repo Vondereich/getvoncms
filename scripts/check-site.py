@@ -112,7 +112,8 @@ class Page(HTMLParser):
 def check(root):
     names = ("index.html", "docs.html", "philosophy.html", "whats-new.html", "roadmap.html",
          "guides.html", "start-a-news-website.html", "wordpress-alternative-for-news.html", "newspack-alternative.html",
-         "enterprise-news-cms-alternative.html", "privacy.html", "compare.html")
+         "enterprise-news-cms-alternative.html", "privacy.html", "compare.html",
+         "blog.html", "one-year-of-voncms.html")
     pages = {name: Page((root / name).read_text(encoding="utf-8")) for name in names}
     errors = []
 
@@ -195,7 +196,7 @@ def check(root):
     require("blueprint" in home.ids and "compare-options" in home.ids,
             "Homepage: preserve existing BluePrint and comparison anchors")
     roadmap_previews = {image.get("src") for image in pages["roadmap.html"].images}
-    require({"upload/calendar.webp", "upload/new-dropdown.webp"} <= roadmap_previews,
+    require({"upload/screenshots/calendar.webp", "upload/screenshots/new-dropdown.webp"} <= roadmap_previews,
             "Roadmap: missing relocated BluePrint screenshots")
     comparison = pages["compare.html"]
     comparison_keys = ["wordpress", "ghost", "emdash", "grav", "statamic", "strapi", "payload", "october"]

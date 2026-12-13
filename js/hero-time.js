@@ -16,7 +16,7 @@
   let timer;
 
   function sources(name) {
-    const base = `upload/${artwork[name][0]}`;
+    const base = `upload/hero/${artwork[name][0]}`;
     return {
       src: `${base}.webp`,
       srcset: `${base}-640.webp 640w, ${base}-960.webp 960w, ${base}.webp 1200w`,
@@ -30,7 +30,7 @@
       // A missing new variant must not hide the original artwork or retry forever.
       image.onerror = null;
       image.removeAttribute('srcset');
-      image.src = 'upload/journalism.webp';
+      image.src = 'upload/hero/journalism.webp';
       image.alt = 'Vorro, the VonCMS owl mascot, writing a news story at a laptop in a newsroom at night';
       image.dataset.heroPeriod = 'fallback';
     };
