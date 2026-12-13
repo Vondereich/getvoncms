@@ -44,12 +44,17 @@ async function fetchLatestRelease() {
 function initNavigation() {
   const button = document.getElementById('burger-btn');
   const links = document.getElementById('nav-links');
+  const more = links?.querySelector('.nav-more');
   if (!button || !links) return;
+  function closeMore() {
+    if (more) more.open = false;
+  }
   function toggle(open) {
     links.classList.toggle('open', open);
     button.classList.toggle('active', open);
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    if (!open) closeMore();
   }
   button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
   links.addEventListener('click', event => {
@@ -57,11 +62,18 @@ function initNavigation() {
   });
   document.addEventListener('click', event => {
     if (!button.contains(event.target) && !links.contains(event.target)) toggle(false);
+    else if (more && !more.contains(event.target)) closeMore();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-      toggle(false);
-      button.focus();
+    if (event.key === 'Escape') {
+      if (more?.open) {
+        closeMore();
+        more.querySelector('summary')?.focus();
+      }
+      if (button.getAttribute('aria-expanded') === 'true') {
+        toggle(false);
+        button.focus();
+      }
     }
   });
   matchMedia('(min-width: 901px)').addEventListener('change', () => toggle(false));

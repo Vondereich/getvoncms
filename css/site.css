@@ -50,6 +50,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-links .nav-link-strong:hover { background: #20252b; }
 .nav-links .nav-cta { margin-left: 4px; background: var(--yellow); color: var(--navy); }
 .nav-links .nav-cta:hover { background: var(--yellow-hover); }
+.nav-more { position: relative; }
+.nav-more summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 10px; font-size: 13px; line-height: 1.2; font-weight: 700; border: 1px solid transparent; border-radius: 4px; cursor: pointer; list-style: none; }
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary::after { content: ""; width: 6px; height: 6px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor; transform: translateY(-1px) rotate(45deg); transition: transform .15s; }
+.nav-more[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.nav-more summary:hover, .nav-more[open] summary { background: var(--paper); }
+.nav-more-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 190px; margin: 0; padding: 6px; list-style: none; background: white; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 12px 32px rgba(20,33,61,.12); z-index: 1001; display: grid; gap: 2px; }
+.nav-more-menu li { display: block; }
+.nav-more-menu a { width: 100%; justify-content: flex-start; padding: 9px 12px; min-height: 38px; font-size: 13px; border-radius: 4px; }
+.nav-more-menu a[aria-current="page"] { background: var(--yellow-soft); border-color: transparent; border-radius: 4px; }
 .nav-github-icon { width: 16px; height: 16px; fill: currentColor; flex: 0 0 auto; }
 .burger { display: none; width: 44px; height: 44px; flex-shrink: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line-strong); border-radius: 4px; background: white; }
 .burger span { width: 20px; height: 2px; background: var(--navy); transition: transform .2s, opacity .2s; }
@@ -114,7 +124,7 @@ pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; 
 .toast-btn-secondary { flex: none; padding-inline: 8px; background: transparent; color: var(--body); }
 .toast-btn-secondary:hover { background: var(--paper); color: var(--navy); }
 .toast-note { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-@media (max-width: 1100px) { .nav-links { gap: 0; } .nav-links a { font-size: 12px; padding-inline: 7px; } .nav-inner { gap: 12px; } }
+@media (max-width: 1100px) { .nav-links { gap: 0; } .nav-links a, .nav-more summary { font-size: 12px; padding-inline: 7px; } .nav-inner { gap: 12px; } }
 @media (max-width: 900px) {
   :root { --nav-height: 68px; }
   .js .burger { display: flex; }
@@ -127,6 +137,10 @@ pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; 
   .nav-links a { width: 100%; min-height: 46px; padding: 10px; font-size: 14px; background: var(--paper); border-color: var(--line); border-radius: 4px; }
   .nav-links a[aria-current="page"] { border-color: var(--yellow); background: var(--yellow-soft); border-radius: 4px; }
   .nav-links .nav-link-strong, .nav-links .nav-cta { margin: 4px 0 0; }
+  .nav-more-item { grid-column: 1 / -1; display: block; }
+  .nav-more { width: 100%; }
+  .nav-more summary { width: 100%; justify-content: space-between; min-height: 46px; padding: 10px 12px; font-size: 14px; background: var(--paper); border-color: var(--line); }
+  .nav-more-menu { position: static; margin-top: 8px; padding: 0; background: transparent; border: 0; box-shadow: none; grid-template-columns: 1fr 1fr; gap: 8px; }
   .section-heading { gap: 24px; }
   h1 { font-size: 48px; }
   h2 { font-size: 34px; }

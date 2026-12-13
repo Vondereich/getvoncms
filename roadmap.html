@@ -61,15 +61,14 @@
   <div class="nav-inner">
     <a class="nav-logo" href="index.html" aria-label="VonCMS home"><img src="upload/brand/logo-mark-128.webp" alt="" width="38" height="38"><span>VonCMS</span></a>
     <button class="burger" id="burger-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links" aria-label="Primary navigation">
       <li><a href="index.html#product">Product</a></li>
-      <li><a href="philosophy.html">Philosophy</a></li>
       <li><a href="docs.html">Docs</a></li>
       <li><a href="guides.html">Guides</a></li>
-      <li><a href="whats-new.html">What's New</a></li>
-      <li class="nav-roadmap"><a href="roadmap.html" aria-current="page">Roadmap</a></li>
-      <li><a href="https://github.com/Vondereich/VonCMS" class="nav-link-strong"><svg class="nav-github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.7c.68 0 1.36.09 2 .27 1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a></li>
-      <li><a href="https://github.com/Vondereich/VonCMS/releases/latest" class="nav-cta">Download</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li class="nav-more-item"><details class="nav-more"><summary>More</summary><ul class="nav-more-menu"><li><a href="philosophy.html">Philosophy</a></li><li><a href="whats-new.html">What's New</a></li><li><a href="roadmap.html" aria-current="page">Roadmap</a></li><li><a href="compare.html">Compare CMSs</a></li></ul></details></li>
+      <li><a href="https://github.com/Vondereich/VonCMS" rel="noopener noreferrer" class="nav-link-strong"><svg class="nav-github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.7c.68 0 1.36.09 2 .27 1.52-1.04 2.19-.82 2.19-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a></li>
+      <li><a href="https://github.com/Vondereich/VonCMS/releases/latest" rel="noopener noreferrer" class="nav-cta">Download</a></li>
     </ul>
   </div>
 </nav>
@@ -79,7 +78,7 @@
     <div class="hero-badge">The BluePrint / v1.28.x</div>
     <h1>VonCMS Roadmap</h1>
     <p class="lead">The BluePrint brings editorial planning, leaner public settings, personal Gemini keys for eligible staff, and a Staff Activity Log for the site owner. Follow the released updates and the plans for your publishing workspace.</p>
-    <p class="page-note">Status checked: <time datetime="2026-12-10">10 December 2026</time>. Published through v1.28.8. This page covers the v1.28.x series only.</p>
+    <p class="page-note">Status checked: <time datetime="2026-12-13">13 December 2026</time>. Published through v1.28.9. This page covers the v1.28.x series and the 2027 outlook.</p>
   </div>
 </header>
 <div class="layout shell">
@@ -99,6 +98,7 @@
           <li><a href="#v1-28-6">1.28.6 / Publishing maintenance</a></li>
           <li><a href="#v1-28-7">1.28.7 / Navigation and loading</a></li>
           <li><a href="#v1-28-8">1.28.8 / Tickers and scroll handling</a></li>
+          <li><a href="#v1-28-9">1.28.9 / Navigation, 404 &amp; light mode</a></li>
         </ul>
       </div>
       <div class="sidebar-group">
@@ -210,29 +210,40 @@
       </ul>
       <p>An up-to-date v1.28.7 installation needs no new Database Repair or schema migration. Apply the complete Deploy package and reload open browser tabs. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
     </section>
+    <section id="v1-28-9" data-roadmap-version="1.28.9" data-roadmap-status="released">
+      <h2>v1.28.9: Navigation, 404 startup, and light mode</h2>
+      <p><strong>Released 12 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.9" rel="noopener noreferrer">published v1.28.9 update</a> refines in-site article transitions, missing-route handling, and light-mode readability.</p>
+      <ul>
+        <li><strong>Smoother article navigation.</strong> Default, TechPress, and Digest keep sidebar widgets and typed newsletter text in place between posts while sidebar ads still refresh. Corporate Pro and Portfolio keep their footers mounted during page loads.</li>
+        <li><strong>Cleaner 404 startup.</strong> Missing post, page, and profile links go straight to the 404 screen once PHP confirms the URL is missing, while browser Back/Forward history resolves the current URL again.</li>
+        <li><strong>Clearer text in light mode.</strong> Profile article titles are easier to read on hover in TechPress, Default, and Portfolio, and TechPress newsletter text stays readable against its dark footer.</li>
+        <li><strong>Dependency maintenance.</strong> Routine package updates with no database migration required from an up-to-date v1.28.8 installation.</li>
+      </ul>
+      <p>Use the complete Deploy ZIP to update from v1.28.8, then reload any open VonCMS tabs. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
+    </section>
     <section id="outlook-2027">
       <h2>2027 outlook: v1.29.x, v1.30.x, and new themes</h2>
-      <p><strong>Planned direction for 2027 (not yet released).</strong> Following the v1.28.x BluePrint series, development in 2027 focuses on two upcoming series and expanded bundled themes while keeping PHP and MySQL hosting requirements straightforward.</p>
+      <p><strong>Planned direction for 2027 (not yet released).</strong> Following the v1.28.x BluePrint series, upcoming work focuses on media storage, safer editorial recovery, and new bundled themes while keeping ordinary PHP and MySQL hosting supported.</p>
       <ul>
-        <li><strong>v1.29.x series.</strong> Planned refinements to newsroom editorial workflows, media and extension handling, and day-to-day publishing controls.</li>
-        <li><strong>v1.30.x series.</strong> Planned broader publication management features, deeper site-configuration options, and continued runtime reliability for growing independent sites.</li>
-        <li><strong>New bundled themes.</strong> Several new themes are planned to join the existing six bundled themes, giving newsrooms, magazines, and solo blogs more built-in layout choices without custom frontend builds.</li>
+        <li><strong>v1.29.x: Cloud media &amp; library tools.</strong> Optional cloud media offload (starting with Cloudflare R2, while keeping local hosting storage supported), image focal points for cleaner crops, media library filters with optional source notes, and clearer image-rebuild progress.</li>
+        <li><strong>v1.30.x: Newsroom workflow &amp; draft recovery.</strong> Quick newsroom status updates, post/page revision history, pending edits for published articles without changing the live copy until ready, shareable draft preview links, and a recoverable Trash bin with local draft rescue.</li>
+        <li><strong>New bundled themes.</strong> Several new themes are planned to join the existing six bundled themes, giving newsrooms, magazines, and solo blogs more ready-to-use layouts out of the box.</li>
       </ul>
       <p>Read the <a href="one-year-of-voncms.html">One Year of VonCMS</a> post for more context on how these 2027 goals connect to the past year of development.</p>
     </section>
     <section id="interface-languages">
       <h2>Interface languages: on hold</h2>
-      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in the published v1.28.0 through v1.28.8 releases and are not required for subsequent maintenance releases.</p>
+      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in the published v1.28.0 through v1.28.9 releases and are not required for subsequent maintenance releases.</p>
     </section>
     <section id="delivery">
       <h2>One release at a time.</h2>
-      <p>Each feature has its own verification before release. Later planned work does not have to be finished for an earlier, verified slice to ship. Releases v1.28.6 through v1.28.8 focus on maintenance, compatibility, and confirmed regressions. Further maintenance work is listed only when its scope is confirmed.</p>
+      <p>Each feature has its own verification before release. Later planned work does not have to be finished for an earlier, verified slice to ship. Releases v1.28.6 through v1.28.9 focus on maintenance, compatibility, and confirmed regressions. Further maintenance work is listed only when its scope is confirmed.</p>
       <p>Looking for features you can use now? <a href="whats-new.html">Read the published release notes</a> or <a href="docs.html">check the current documentation</a>. Roadmap entries are not download availability.</p>
     </section>
   </main>
 </div>
 <footer class="site-footer">
-  <div class="footer-top"><a class="footer-brand" href="index.html"><img src="upload/brand/logo-mark-128.webp" alt="" width="38" height="38"><span>VonCMS</span></a><ul class="footer-links"><li><a href="index.html#product">Product</a></li><li><a href="index.html#included">Included</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="docs.html">Docs</a></li><li><a href="guides.html">Guides</a></li><li><a href="blog.html">Blog</a></li><li><a href="whats-new.html">What's New</a></li><li><a href="roadmap.html" aria-current="page">Roadmap</a></li><li><a href="privacy.html">Privacy &amp; Contact</a></li></ul></div>
+  <div class="footer-top"><a class="footer-brand" href="index.html"><img src="upload/brand/logo-mark-128.webp" alt="" width="38" height="38"><span>VonCMS</span></a><ul class="footer-links"><li><a href="docs.html">Docs</a></li><li><a href="guides.html">Guides</a></li><li><a href="blog.html">Blog</a></li><li><a href="roadmap.html" aria-current="page">Roadmap</a></li><li><a href="privacy.html">Privacy &amp; Contact</a></li></ul></div>
   <div class="footer-bottom"><p>&copy; <span data-current-year>2026</span> VonCMS. A publishing CMS for publishers.</p><p>Free and open source &middot; <a href="docs.html#security">Security</a> &middot; <a href="https://github.com/Vondereich/VonCMS/blob/main/LICENSE.md" rel="noopener noreferrer">GPL-3.0-only</a></p></div>
 </footer>
 <script src="js/main.js?v=20261121-toast" defer></script>
