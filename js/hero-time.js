@@ -26,6 +26,8 @@
 
   function updateImage() {
     const source = sources(period);
+    // Fade the artwork in once decoded, so it arrives with the hero text instead of popping in.
+    image.onload = () => { image.dataset.heroLoaded = ''; };
     image.onerror = () => {
       // A missing new variant must not hide the original artwork or retry forever.
       image.onerror = null;

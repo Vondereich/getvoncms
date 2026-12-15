@@ -235,7 +235,7 @@ function initDownloadReminder() {
   toast.className = 'toast';
   toast.setAttribute('aria-label', 'VonCMS download');
   toast.innerHTML = `
-    <div class="toast-visual" aria-hidden="true"><img src="upload/hero/journalism.webp" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="toast-brand">VonCMS</span></div>
+    <div class="toast-visual" aria-hidden="true"><img data-src="upload/hero/journalism-640.webp" alt="" width="640" height="360" decoding="async"><span class="toast-brand">VonCMS</span></div>
     <button type="button" class="toast-x-close" aria-label="Dismiss download reminder">&times;</button>
     <div class="toast-content">
       <p class="toast-title">Start your own publication.</p>
@@ -243,7 +243,7 @@ function initDownloadReminder() {
       <div class="toast-actions"><a class="toast-btn toast-btn-primary" href="https://github.com/Vondereich/VonCMS/releases/latest">Download VonCMS</a><button type="button" class="toast-btn toast-btn-secondary">Not now</button></div>
       <p class="toast-note">Free and open source &middot; GPL-3.0-only</p>
     </div>`;
-  document.body.append(toast);
+  // The reminder joins the page, and fetches its artwork, only when first shown so it never competes with the hero.
   function dismiss() {
     toast.classList.remove('active');
     try { sessionStorage.setItem(key, 'true'); } catch { /* Keep dismissal local. */ }
@@ -254,7 +254,11 @@ function initDownloadReminder() {
     const doc = document.documentElement;
     if (window.scrollY + window.innerHeight < doc.scrollHeight * 0.5) return;
     window.removeEventListener('scroll', maybeShow);
-    toast.classList.add('active');
+    const art = toast.querySelector('img[data-src]');
+    art.src = art.dataset.src;
+    document.body.append(toast);
+    // Wait two frames so the hidden state paints before the slide-in transition starts.
+    requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('active')));
   }
   window.addEventListener('scroll', maybeShow, { passive: true });
 }
