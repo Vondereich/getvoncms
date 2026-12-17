@@ -224,9 +224,10 @@ def check(root):
     release_version = next((v for v in release.ids if v == "release-title"), None)
     require(bool(release_version), "Release page: missing static release heading")
     roadmap = pages["roadmap.html"]
-    expected_roadmap = [(f"1.28.{patch}", "released") for patch in range(10)]
-    require(roadmap.roadmap_releases == expected_roadmap,
-            "Roadmap: expected v1.28.0-v1.28.9 released")
+    expected_roadmap = [(f"1.28.{patch}", "released") for patch in range(11)]
+    # Released entries are listed newest first.
+    require(roadmap.roadmap_releases == expected_roadmap[::-1],
+            "Roadmap: expected v1.28.0-v1.28.10 released")
     require((root / "robots.txt").is_file(), "Missing robots.txt")
     sitemap = ET.parse(root / "sitemap.xml")
     locations = {node.text for node in sitemap.findall(".//{*}loc")}

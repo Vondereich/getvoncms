@@ -34,7 +34,7 @@
   "name": "VonCMS Roadmap | v1.28 Publishing CMS Development",
   "description": "Track the VonCMS v1.28 roadmap: released editorial tools, personal AI keys, staff activity, and reliability updates. Interface translation is on hold.",
   "url": "https://getvoncms.com/roadmap.html",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-17",
   "about": { "@type": "SoftwareApplication", "name": "VonCMS", "applicationCategory": "BusinessApplication" },
   "isPartOf": { "@type": "WebSite", "name": "VonCMS", "url": "https://getvoncms.com/" }
 }
@@ -77,8 +77,8 @@
     <p class="page-trail"><a href="index.html">Home</a><span>/</span>Roadmap</p>
     <div class="hero-badge">The BluePrint / v1.28.x</div>
     <h1>VonCMS Roadmap</h1>
-    <p class="lead">The BluePrint brings editorial planning, leaner public settings, personal Gemini keys for eligible staff, and a Staff Activity Log for the site owner. Follow the released updates and the plans for your publishing workspace.</p>
-    <p class="page-note">Status checked: <time datetime="2026-12-13">13 December 2026</time>. Published through v1.28.9. This page covers the v1.28.x series and the 2027 outlook.</p>
+    <p class="lead">What is coming next for VonCMS, and what the v1.28.x BluePrint series has already delivered.</p>
+    <p class="page-note">Status checked: <time datetime="2026-12-17">17 December 2026</time>. Latest release: v1.28.10.</p>
   </div>
 </header>
 <div class="layout shell">
@@ -86,159 +86,96 @@
     <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="page-toc" hidden>On this page</button>
     <div class="toc-content" id="page-toc">
       <div class="sidebar-group">
-        <div class="sidebar-label">Released</div>
+        <div class="sidebar-label">Next</div>
         <ul class="sidebar-links">
-          <li><a href="#overview" class="active">The BluePrint</a></li>
-          <li><a href="#v1-28-0">1.28.0 / Editorial planning</a></li>
-          <li><a href="#v1-28-1">1.28.1 / Publishing tools</a></li>
-          <li><a href="#v1-28-2">1.28.2 / Leaner public settings</a></li>
-          <li><a href="#v1-28-3">1.28.3 / Personal AI keys</a></li>
-          <li><a href="#v1-28-4">1.28.4 / Staff activity log</a></li>
-          <li><a href="#v1-28-5">1.28.5 / Reliability and maintenance</a></li>
-          <li><a href="#v1-28-6">1.28.6 / Publishing maintenance</a></li>
-          <li><a href="#v1-28-7">1.28.7 / Navigation and loading</a></li>
-          <li><a href="#v1-28-8">1.28.8 / Tickers and scroll handling</a></li>
-          <li><a href="#v1-28-9">1.28.9 / Navigation, 404 &amp; light mode</a></li>
+          <li><a href="#outlook-2027" class="active">Coming in 2027</a></li>
+          <li><a href="#interface-languages">On hold: languages</a></li>
         </ul>
       </div>
       <div class="sidebar-group">
-        <div class="sidebar-label">Later work</div>
+        <div class="sidebar-label">Released</div>
         <ul class="sidebar-links">
-          <li><a href="#outlook-2027">2027 / v1.29.x &amp; v1.30.x</a></li>
-          <li><a href="#interface-languages">Interface languages / On hold</a></li>
-          <li><a href="#delivery">How releases move forward</a></li>
+          <li><a href="#v1-28-10">v1.28.10 / Related Posts and profiles</a></li>
+          <li><a href="#v1-28-9">v1.28.9 / Navigation and 404 pages</a></li>
+          <li><a href="#v1-28-8">v1.28.8 / Homepage tickers</a></li>
+          <li><a href="#v1-28-7">v1.28.7 / Smoother loading</a></li>
+          <li><a href="#v1-28-6">v1.28.6 / Publishing maintenance</a></li>
+          <li><a href="#v1-28-5">v1.28.5 / Reliable editing</a></li>
+          <li><a href="#v1-28-4">v1.28.4 / Staff Activity Log</a></li>
+          <li><a href="#v1-28-3">v1.28.3 / Personal AI keys</a></li>
+          <li><a href="#v1-28-2">v1.28.2 / Leaner public settings</a></li>
+          <li><a href="#v1-28-1">v1.28.1 / Publishing tools</a></li>
+          <li><a href="#v1-28-0">v1.28.0 / Editorial planning</a></li>
         </ul>
       </div>
     </div>
   </aside>
   <main id="page-content">
-    <div class="quote-block"><blockquote>Released means available in a published package. In development means work is not yet released. Planned items may change in scope or order; no future release dates are promised here.</blockquote></div>
-    <section id="v1-28-0" data-roadmap-version="1.28.0" data-roadmap-status="released">
-      <h2>v1.28.0: Editorial planning</h2>
-      <p><strong>Released.</strong> v1.28.0 is available in the <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.0">published BluePrint release</a>.</p>
-      <p>The first BluePrint release brings the day's editorial work into clearer view.</p>
-      <ul>
-        <li><strong>Grouped navigation and quick actions.</strong> Organize admin destinations by purpose, with role-aware actions for creating content and events.</li>
-        <li><strong>Editorial Calendar.</strong> Review publication dates and authors alongside internal events, meetings, and agenda entries in month and list views. Viewing the calendar does not change an article's publication schedule.</li>
-        <li><strong>VonAnalytics measurement choices.</strong> Keep Strict as the default and offer an optional Balanced, browser-based mode. Reports distinguish the measurement methods; browser counts are not verified people.</li>
-        <li><strong>Shared AI credential protection.</strong> Encrypted owner Gemini key storage, masked Settings responses, and owner-only encryption-key rotation. Personal staff keys were added separately in v1.28.3.</li>
-      </ul>
-      <div id="blueprint-previews">
-        <figure class="doc-figure"><img class="lightbox-trigger" src="upload/screenshots/calendar.webp" alt="VonCMS v1.28 Editorial Calendar showing a month view, internal events, content filters, and day details" width="1920" height="959" loading="lazy" decoding="async"><figcaption><strong>See the work ahead.</strong> <span>Admins and Moderators can manage internal events and review publication dates in Month or Agenda views, without changing article schedules.</span></figcaption></figure>
-        <figure class="doc-figure"><img class="lightbox-trigger" src="upload/screenshots/new-dropdown.webp" alt="VonCMS v1.28 dashboard with grouped Content, Extensions, and Monitoring navigation and analytics report controls" width="1920" height="959" loading="lazy" decoding="async"><figcaption><strong>Get to the right tool.</strong> <span>Grouped navigation and role-aware Create actions bring posts, pages, and events within reach. Your account's existing permissions still apply.</span></figcaption></figure>
-      </div>
-      <p>Existing sites need Primary Admin Schema Repair for Calendar and Balanced analytics storage. <a href="docs.html#upgrade">Review the upgrade guidance</a> before updating.</p>
-    </section>
-    <section id="v1-28-1" data-roadmap-version="1.28.1" data-roadmap-status="released">
-      <h2>v1.28.1: Publishing tools and reliability</h2>
-      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.1">published v1.28.1 update</a> adds optional tools and targeted corrections without a new database table or required migration from v1.28.0.</p>
-      <ul>
-        <li><strong>Opt-in Hybrid analytics.</strong> Collect Strict and Balanced measurements independently, with separate reports. Existing settings and history stay intact; only the Primary Admin can change collection.</li>
-        <li><strong>Post/Page deletion previews.</strong> Review records before single or bulk permanent deletion. Cancellation sends no delete request, and partial failures retain unconfirmed items for review. This is not Trash, Restore, or Undo.</li>
-        <li><strong>Optional News Sitemap.</strong> Publish a feed of eligible news articles from the preceding 48 hours, with publication, language, and category controls. It supplements the ordinary sitemap and does not guarantee Google News inclusion.</li>
-        <li><strong>Reliability and access corrections.</strong> Refined protected Post reads, delegated permissions, native measurement filtering, public read requests, Related Posts handling, and Dashboard presentation.</li>
-      </ul>
-      <p>Hybrid and News Sitemap require explicit configuration. <a href="docs.html#upgrade">Read the upgrade guidance</a>; earlier Calendar and analytics storage prerequisites still apply.</p>
-    </section>
-    <section id="v1-28-2" data-roadmap-version="1.28.2" data-roadmap-status="released">
-      <h2>v1.28.2: Leaner public settings</h2>
-      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.2">published v1.28.2 update</a> sends visitors the active bundled theme's configuration and shared appearance settings. Inactive configuration stays saved for authorized admins and reactivation.</p>
-      <p>This release also updates the Dashboard, editor contrast and spacing, collapsed AI Assistant, Promo Bar controls, and admin action feedback. It adds no required database migration from v1.28.1 and does not change analytics collection.</p>
-      <p><a href="docs.html#public-settings">Read about Lean Public Settings</a>.</p>
-    </section>
-    <section id="v1-28-3" data-roadmap-version="1.28.3" data-roadmap-status="released">
-      <h2>v1.28.3: Personal AI keys</h2>
-      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.3">published v1.28.3 update</a> adds private personal Gemini keys and targeted publishing, routing, and interface corrections.</p>
-      <ul>
-        <li><strong>Your own credential.</strong> Primary Admin, appointed Admins, Moderators, and Writers can save an encrypted personal key. Writer/Moderator access is self-only, without general user-management permission.</li>
-        <li><strong>Server-owned key selection.</strong> Personal keys take priority. Expired, damaged, or rejected personal keys do not silently fall back to the shared paid key. Optional local expiry stops use of the saved key 30 days after Save/Replace.</li>
-        <li><strong>Encryption and recovery.</strong> Primary Admin rotation covers shared and personal keys, currently requiring an encrypted shared key. Keep the matching private encryption-key backup separate from SQL.</li>
-        <li><strong>Publishing corrections.</strong> Slug routing, public name/title encoding, new first-publication timestamps, News Sitemap readiness, responsive actions, and theme feedback receive focused fixes.</li>
-      </ul>
-      <p>Existing sites must run Primary Admin Database Repair for credential storage and System Tools &gt; Repair .htaccess after updating. <a href="docs.html#personal-ai">Read the personal-key guide</a> and <a href="docs.html#upgrade">upgrade instructions</a>. Future providers, image generation, and AI access for ordinary members are not included.</p>
-    </section>
-    <section id="v1-28-4" data-roadmap-version="1.28.4" data-roadmap-status="released">
-      <h2>v1.28.4: Staff activity log</h2>
-      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.4">published v1.28.4 update</a> adds a Staff Activity Log for the Primary Admin, with focused improvements across publishing, media privacy, routing, and database recovery.</p>
-      <ul>
-        <li><strong>Staff Activity Log.</strong> Primary Admin can open Monitoring &gt; Activity Log and filter by staff member, recorded role, action, record type, and date. It reads existing Post/Page, Settings, and Calendar history without duplicating records, and adds Media deletion events. New Activity records are kept for 90 days.</li>
-        <li><strong>Cleaner publishing metadata.</strong> Duplicate categories that differ only by casing are caught, repeated keywords are removed on save, and Primary Admin can set the meta-description limit (default 160 characters).</li>
-        <li><strong>Media privacy.</strong> New JPEG, PNG, and WebP uploads have EXIF and XMP metadata, including location data, removed while keeping orientation. Existing uploads are not rewritten.</li>
-        <li><strong>Static SVG site logos.</strong> Admins can upload a static SVG logo up to 1 MB. Uploaded vectors are rebuilt with an allowlisted profile that excludes scripts, animation, and external references.</li>
-        <li><strong>Routing, themes, and recovery.</strong> Aligned permalink handling across links, sitemaps, and feeds; clearer loading and empty states in all six bundled themes; a read-only Contact Submissions view; and safer database backup and Settings rollback.</li>
-      </ul>
-      <p>The log covers supported staff operations, not every click, and it is not a restorable article revision. Activity cleanup does not delete content. After updating, run Primary Admin Database Repair, confirm Activity Log storage, and make a fresh database backup. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
-    </section>
-    <section id="v1-28-5" data-roadmap-version="1.28.5" data-roadmap-status="released">
-      <h2>v1.28.5: Reliability and maintenance</h2>
-      <p><strong>Released.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.5">published v1.28.5 update</a> focuses on reliable editing, consistent public navigation, and clearer setup feedback. It does not include interface translation.</p>
-      <ul>
-        <li><strong>Editor saves.</strong> Post and Page editors reject stale edits even when two saves happen in the same second. Autosave preserves newer typing, and view counts do not cause edit conflicts.</li>
-        <li><strong>Crawler measurement.</strong> Recognized crawlers are again excluded from native analytics. Strict, Balanced, consent settings, and historical records are unchanged.</li>
-        <li><strong>Public navigation and SEO.</strong> Home navigation works consistently across all six bundled themes. Date permalinks and Page breadcrumbs agree between direct loads and in-site navigation. New or edited ASCII Page slugs follow the same normalization as Posts; existing saved URLs are not rewritten.</li>
-        <li><strong>Setup and maintenance.</strong> Clearer owner-account validation and database errors, controlled discovery responses before installation, targeted theme-header and accessibility fixes, and dependency updates.</li>
-      </ul>
-      <p>Reload any open Post or Page editors after updating. An up-to-date v1.28.4 installation needs no new Database Repair or schema migration for this release. Earlier upgrade requirements still apply. <a href="docs.html#upgrade">Read the upgrade instructions</a>.</p>
-    </section>
-    <section id="v1-28-6" data-roadmap-version="1.28.6" data-roadmap-status="released">
-      <h2>v1.28.6: Publishing maintenance</h2>
-      <p><strong>Released 2 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.6">published v1.28.6 update</a> addresses publishing edge cases and runtime maintenance.</p>
-      <ul>
-        <li><strong>Author credit.</strong> Deleting an account keeps its Posts and Pages with the author's last public name as text, without transferring ownership or linking to a removed profile.</li>
-        <li><strong>Comment feedback.</strong> All six themes validate the existing comment-length limits before displaying a new submission. Gravatar fallbacks use normalized SHA-256 identifiers over HTTPS.</li>
-        <li><strong>Runtime maintenance.</strong> Updater diagnostics use the configured PHP error log, invalid cron secrets are rejected, and dependencies receive targeted updates.</li>
-      </ul>
-      <p>An up-to-date v1.28.5 installation needs no new Database Repair or schema migration. Old updater log files are not automatically removed. <a href="docs.html#upgrade">Review the upgrade precautions</a>.</p>
-    </section>
-    <section id="v1-28-7" data-roadmap-version="1.28.7" data-roadmap-status="released">
-      <h2>v1.28.7: Navigation and loading</h2>
-      <p><strong>Released 4 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.7">published v1.28.7 update</a> keeps public navigation and account controls mounted while articles, Pages, and profiles load in-site.</p>
-      <ul>
-        <li><strong>Content-area loading.</strong> A shared pending state keeps the footer below the viewport until content is ready, with route scroll resets before paint.</li>
-        <li><strong>Prism startup.</strong> Removes a global background flash on hard reload while retaining the theme's own colours, grid, and glow effects.</li>
-        <li><strong>Admin feedback.</strong> Admin modules and Quick Edit use delayed spinners without delaying ready content. Session and role checks remain unchanged.</li>
-      </ul>
-      <p>An up-to-date v1.28.6 installation needs no new Database Repair or schema migration. The initial hard-reload header is still rendered by React. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
-    </section>
-    <section id="v1-28-8" data-roadmap-version="1.28.8" data-roadmap-status="released">
-      <h2>v1.28.8: Tickers and scroll handling</h2>
-      <p><strong>Released 10 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.8">published v1.28.8 update</a> restores homepage ticker placement and refines navigation behavior.</p>
-      <ul>
-        <li><strong>Homepage tickers.</strong> TechPress Latest Ticker and Digest Latest Stories return above navigation. Existing visibility, settings, content sources, and links are preserved.</li>
-        <li><strong>Reload and history.</strong> Browsers with the Navigation API start initial loads at the top while retaining native category and fragment Back/Forward positions. Older browsers keep the existing route-reset behavior.</li>
-        <li><strong>Maintenance.</strong> Compatible dependency updates, editor type compatibility, and refreshed installation and upgrade guidance. Persistent navigation and pending-footer fixes remain in place.</li>
-      </ul>
-      <p>An up-to-date v1.28.7 installation needs no new Database Repair or schema migration. Apply the complete Deploy package and reload open browser tabs. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
-    </section>
-    <section id="v1-28-9" data-roadmap-version="1.28.9" data-roadmap-status="released">
-      <h2>v1.28.9: Navigation, 404 startup, and light mode</h2>
-      <p><strong>Released 12 December 2026.</strong> The <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.9" rel="noopener noreferrer">published v1.28.9 update</a> refines in-site article transitions, missing-route handling, and light-mode readability.</p>
-      <ul>
-        <li><strong>Smoother article navigation.</strong> Default, TechPress, and Digest keep sidebar widgets and typed newsletter text in place between posts while sidebar ads still refresh. Corporate Pro and Portfolio keep their footers mounted during page loads.</li>
-        <li><strong>Cleaner 404 startup.</strong> Missing post, page, and profile links go straight to the 404 screen once PHP confirms the URL is missing, while browser Back/Forward history resolves the current URL again.</li>
-        <li><strong>Clearer text in light mode.</strong> Profile article titles are easier to read on hover in TechPress, Default, and Portfolio, and TechPress newsletter text stays readable against its dark footer.</li>
-        <li><strong>Dependency maintenance.</strong> Routine package updates with no database migration required from an up-to-date v1.28.8 installation.</li>
-      </ul>
-      <p>Use the complete Deploy ZIP to update from v1.28.8, then reload any open VonCMS tabs. <a href="docs.html#upgrade">Read the upgrade guidance</a>.</p>
-    </section>
+    <div class="quote-block"><blockquote>Released means you can download it today. Planned work may change in scope or order, and no release dates are promised.</blockquote></div>
     <section id="outlook-2027">
-      <h2>2027 outlook: v1.29.x, v1.30.x, and new themes</h2>
-      <p><strong>Planned direction for 2027 (not yet released).</strong> Following the v1.28.x BluePrint series, upcoming work focuses on media storage, safer editorial recovery, and new bundled themes while keeping ordinary PHP and MySQL hosting supported.</p>
+      <h2>Coming in 2027</h2>
       <ul>
-        <li><strong>v1.29.x: Cloud media &amp; library tools.</strong> Optional cloud media offload (starting with Cloudflare R2, while keeping local hosting storage supported), image focal points for cleaner crops, media library filters with optional source notes, and clearer image-rebuild progress.</li>
-        <li><strong>v1.30.x: Newsroom workflow &amp; draft recovery.</strong> Quick newsroom status updates, post/page revision history, pending edits for published articles without changing the live copy until ready, shareable draft preview links, and a recoverable Trash bin with local draft rescue.</li>
-        <li><strong>New bundled themes.</strong> Several new themes are planned to join the existing six bundled themes, giving newsrooms, magazines, and solo blogs more ready-to-use layouts out of the box.</li>
+        <li><strong>v1.29.x: Media.</strong> Optional cloud storage for media, starting with Cloudflare R2 (local storage stays supported), image focal points, and library filters.</li>
+        <li><strong>v1.30.x: Drafts and recovery.</strong> Revision history, edits to live articles that wait until you publish them, shareable draft previews, and a Trash bin you can restore from.</li>
+        <li><strong>New themes.</strong> More bundled themes to join the current six.</li>
       </ul>
-      <p>Read the <a href="one-year-of-voncms.html">One Year of VonCMS</a> post for more context on how these 2027 goals connect to the past year of development.</p>
+      <p>Every release keeps running on ordinary PHP and MySQL hosting. <a href="one-year-of-voncms.html">Read how these plans came about</a>.</p>
     </section>
     <section id="interface-languages">
-      <h2>Interface languages: on hold</h2>
-      <p><strong>On hold, with no release version assigned.</strong> Interface translation (i18n), the proposed Malay language pack, and right-to-left layout foundations are deferred. They are not included in the published v1.28.0 through v1.28.9 releases and are not required for subsequent maintenance releases.</p>
+      <h2>On hold: interface languages</h2>
+      <p>Translating the admin interface, including a Malay language pack, is paused and has no release assigned yet.</p>
     </section>
-    <section id="delivery">
-      <h2>One release at a time.</h2>
-      <p>Each feature has its own verification before release. Later planned work does not have to be finished for an earlier, verified slice to ship. Releases v1.28.6 through v1.28.9 focus on maintenance, compatibility, and confirmed regressions. Further maintenance work is listed only when its scope is confirmed.</p>
-      <p>Looking for features you can use now? <a href="whats-new.html">Read the published release notes</a> or <a href="docs.html">check the current documentation</a>. Roadmap entries are not download availability.</p>
+    <section id="released">
+      <h2>Released: The BluePrint (v1.28.x)</h2>
+      <p>A short summary of each release. <a href="whats-new.html">What's New</a> has the latest notes, and <a href="docs.html#upgrade">the upgrade guide</a> covers what to run after updating.</p>
+      <section id="v1-28-10" data-roadmap-version="1.28.10" data-roadmap-status="released">
+        <h3>v1.28.10: Related Posts and profiles</h3>
+        <p>Related Posts can surface older articles, AI summaries follow the article's order, and the About Profile Card keeps your email private. Run Database Repair to turn on archive matching for Related Posts. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.10" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-9" data-roadmap-version="1.28.9" data-roadmap-status="released">
+        <h3>v1.28.9: Navigation and 404 pages</h3>
+        <p>Sidebars stay in place between articles, missing pages show the 404 screen straight away, and light-mode text is easier to read. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.9" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-8" data-roadmap-version="1.28.8" data-roadmap-status="released">
+        <h3>v1.28.8: Homepage tickers</h3>
+        <p>TechPress and Digest tickers return above the navigation, and reloads start at the top of the page. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.8" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-7" data-roadmap-version="1.28.7" data-roadmap-status="released">
+        <h3>v1.28.7: Smoother loading</h3>
+        <p>Menus and account controls stay in place while articles load, and Prism no longer flashes on reload. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.7" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-6" data-roadmap-version="1.28.6" data-roadmap-status="released">
+        <h3>v1.28.6: Publishing maintenance</h3>
+        <p>Deleting an account keeps its posts with the author's name, and comment length is checked before a comment appears. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.6" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-5" data-roadmap-version="1.28.5" data-roadmap-status="released">
+        <h3>v1.28.5: Reliable editing</h3>
+        <p>Editors no longer overwrite newer changes, crawlers stay out of analytics, and navigation works the same in every theme. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.5" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-4" data-roadmap-version="1.28.4" data-roadmap-status="released">
+        <h3>v1.28.4: Staff Activity Log</h3>
+        <p>The Primary Admin can see what staff changed and when. New uploads have location data removed, and sites can use a static SVG logo. Existing sites run Database Repair once. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.4" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-3" data-roadmap-version="1.28.3" data-roadmap-status="released">
+        <h3>v1.28.3: Personal AI keys</h3>
+        <p>Writers, Moderators, and Admins can save their own encrypted Gemini key, which takes priority over the shared key. Existing sites run Database Repair and Repair .htaccess once. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.3" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-2" data-roadmap-version="1.28.2" data-roadmap-status="released">
+        <h3>v1.28.2: Leaner public settings</h3>
+        <p>Visitors receive only the active theme's settings, plus a refreshed Dashboard and editor. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.2" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-1" data-roadmap-version="1.28.1" data-roadmap-status="released">
+        <h3>v1.28.1: Publishing tools</h3>
+        <p>Optional Hybrid analytics, a preview before permanent deletion, and an optional News Sitemap for articles from the last 48 hours. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.1" rel="noopener noreferrer">Release notes</a></p>
+      </section>
+      <section id="v1-28-0" data-roadmap-version="1.28.0" data-roadmap-status="released">
+        <h3>v1.28.0: Editorial planning</h3>
+        <p>An Editorial Calendar for publication dates and internal events, grouped admin navigation, optional Balanced analytics, and encrypted storage for the shared Gemini key. Existing sites run Database Repair once. <a href="https://github.com/Vondereich/VonCMS/releases/tag/v.1.28.0" rel="noopener noreferrer">Release notes</a></p>
+        <div id="blueprint-previews">
+          <figure class="doc-figure"><img class="lightbox-trigger" src="upload/screenshots/calendar.webp" alt="VonCMS v1.28 Editorial Calendar showing a month view, internal events, content filters, and day details" width="1920" height="959" loading="lazy" decoding="async"><figcaption><strong>See the work ahead.</strong> <span>Publication dates and internal events in one calendar.</span></figcaption></figure>
+          <figure class="doc-figure"><img class="lightbox-trigger" src="upload/screenshots/new-dropdown.webp" alt="VonCMS v1.28 dashboard with grouped Content, Extensions, and Monitoring navigation and analytics report controls" width="1920" height="959" loading="lazy" decoding="async"><figcaption><strong>Get to the right tool.</strong> <span>Grouped navigation and quick Create actions.</span></figcaption></figure>
+        </div>
+      </section>
     </section>
   </main>
 </div>

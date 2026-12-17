@@ -28,6 +28,10 @@
 .layout main a:not(.btn-primary):not(.btn-secondary) { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .layout main ul, .layout main ol { padding-left: 22px; color: var(--body); }
 .layout main li { padding-left: 6px; margin-block: 9px; }
+.layout main section > :is(ul, ol, p) + h3 { margin-top: 28px; }
+.layout main section > h3 + :is(p, ul) { margin-top: 10px; }
+.layout main section section { padding-block: 24px; }
+.layout main section section:last-child { padding-bottom: 0; border-bottom: 0; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 30px; margin-top: 26px; }
 .card { padding-top: 18px; border-top: 1px solid var(--line); }
 .card h3 { margin-bottom: 10px; font-size: 19px; }
